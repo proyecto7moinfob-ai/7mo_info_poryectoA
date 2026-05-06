@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación de Proyectos 2026 — Grupo Scout San Leonardo Murialdo</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0d1e35;--navy2:#152a46;--navy3:#1a3360;
+  --accent:#e8402a;--accent2:#f5a623;--green:#16a34a;--blue:#2563eb;
+  --white:#ffffff;--muted:#8899bb;--border:rgba(255,255,255,.1);
+  --font:'IBM Plex Sans',sans-serif;--mono:'IBM Plex Mono',monospace;
+  --b-red:rgba(232,64,42,.18);--b-green:rgba(22,163,74,.15);--b-blue:rgba(37,99,235,.15);--b-amber:rgba(245,166,35,.15);
+}
+html,body{height:100%;overflow:hidden;background:var(--navy);font-family:var(--font);color:var(--white)}
+.deck{position:relative;width:100%;height:100%;display:flex;flex-direction:column}
+.slide{display:none;flex-direction:column;flex:1;overflow:hidden}
+.slide.active{display:flex}
+/* progress */
+.progress-bar{height:3px;background:rgba(255,255,255,.08);flex-shrink:0;position:relative}
+.progress-fill{height:100%;background:var(--accent);transition:width .35s ease}
+/* top stripe */
+.slide-stripe{background:var(--navy2);border-bottom:2px solid var(--accent);padding:10px 32px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.stripe-tag{font-family:var(--mono);font-size:10px;color:var(--accent2);text-transform:uppercase;letter-spacing:.08em}
+.stripe-right{display:flex;align-items:center;gap:14px}
+.stripe-proj{font-size:10px;font-family:var(--mono);padding:2px 8px;border-radius:10px;font-weight:500}
+.proj-a{background:rgba(232,64,42,.2);color:#ff9a8a;border:1px solid rgba(232,64,42,.35)}
+.proj-b{background:rgba(37,99,235,.2);color:#93c5fd;border:1px solid rgba(37,99,235,.35)}
+.stripe-num{font-family:var(--mono);font-size:11px;color:#4a6080}
+/* body */
+.slide-body{flex:1;padding:20px 32px 14px;overflow:hidden;display:flex;flex-direction:column;gap:12px;min-height:0}
+.slide-title{font-size:22px;font-weight:600;line-height:1.2;flex-shrink:0}
+.slide-sub{font-size:12px;color:var(--muted);margin-top:2px;flex-shrink:0}
+/* nav */
+.nav{background:var(--navy2);border-top:1px solid var(--border);padding:8px 24px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.nav-center{display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18);cursor:pointer;transition:all .2s;flex-shrink:0}
+.dot.active{background:var(--accent);transform:scale(1.2)}
+.dot.proj-b-dot{background:rgba(37,99,235,.4)}
+.dot.proj-b-dot.active{background:#3b82f6}
+.nav-sep{width:1px;height:12px;background:var(--border)}
+.nav-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--white);padding:5px 18px;border-radius:5px;font-size:12px;cursor:pointer;font-family:var(--font);transition:background .15s}
+.nav-btn:hover{background:rgba(255,255,255,.14)}
+.nav-info{font-size:11px;font-family:var(--mono);color:#4a6080}
+/* layout helpers */
+.cols{display:grid;gap:14px;min-height:0}
+.c2{grid-template-columns:1fr 1fr}
+.c3{grid-template-columns:1fr 1fr 1fr}
+.card{background:rgba(255,255,255,.055);border:1px solid var(--border);border-radius:8px;padding:13px 14px;overflow:hidden}
+.card-r{border-left:3px solid var(--accent)}
+.card-g{border-left:3px solid var(--green)}
+.card-b{border-left:3px solid var(--blue)}
+.card-a{border-left:3px solid var(--accent2)}
+.card h4{font-family:var(--mono);font-size:10px;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px}
+.card p,.card li{font-size:12px;color:#c8d4e8;line-height:1.5}
+.card ul{padding-left:14px;display:flex;flex-direction:column;gap:3px}
+.card .big{font-size:24px;font-weight:600;color:var(--white);line-height:1}
+.card .sm{font-size:11px;color:var(--muted);margin-top:2px}
+.card .arr{font-size:11px;color:var(--accent);margin-top:3px}
+/* badges */
+.badge{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-family:var(--mono);font-weight:500}
+.br{background:rgba(232,64,42,.2);color:#ff9a8a}
+.bg{background:rgba(22,163,74,.2);color:#86efac}
+.bb{background:rgba(37,99,235,.2);color:#93c5fd}
+.ba{background:rgba(245,166,35,.2);color:#fcd34d}
+.bw{background:rgba(255,255,255,.1);color:#c8d4e8}
+/* rf rows */
+.rf{display:grid;grid-template-columns:46px 1fr auto;align-items:start;gap:8px;padding:6px 10px;background:rgba(255,255,255,.04);border-radius:5px;border:1px solid rgba(255,255,255,.07);margin-bottom:5px}
+.rf-c{font-family:var(--mono);font-size:10px;color:var(--accent2);font-weight:500;padding-top:1px}
+.rf-t{font-size:12px;font-weight:500;color:var(--white);margin-bottom:1px}
+.rf-d{font-size:11px;color:#c8d4e8;line-height:1.4}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{text-align:left;padding:6px 10px;background:rgba(255,255,255,.07);color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.04em}
+td{padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.05);color:#c8d4e8;vertical-align:top;line-height:1.4}
+.sym-r{color:#ff9a8a;font-weight:500}
+.sym-g{color:#86efac;font-weight:500}
+/* avatar */
+.av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+.av-pm{background:rgba(232,64,42,.25);color:#ff9a8a}
+.av-doc{background:rgba(37,99,235,.25);color:#93c5fd}
+/* labels */
+.sec-lbl{font-size:10px;font-family:var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.07em;flex-shrink:0}
+.divider{height:1px;background:rgba(255,255,255,.07);flex-shrink:0}
+.missing{background:rgba(245,166,35,.1);border:1px dashed rgba(245,166,35,.4);border-radius:4px;padding:3px 8px;font-size:10px;color:#fcd34d;font-family:var(--mono);display:inline-block}
+.highlight{color:var(--accent2);font-weight:500}
+/* Cover */
+.cover-wrap{flex:1;display:flex;position:relative;overflow:hidden}
+.cover-left{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 36px;gap:8px}
+.cover-pill{font-size:10px;font-family:var(--mono);background:rgba(232,64,42,.15);border:1px solid rgba(232,64,42,.3);color:#ff9a8a;padding:3px 10px;border-radius:10px;text-transform:uppercase;letter-spacing:.07em;display:inline-block;margin-bottom:6px}
+.cover-title{font-size:28px;font-weight:600;line-height:1.15;max-width:420px}
+.cover-title span{color:var(--accent)}
+.cover-sub{font-size:13px;color:var(--muted);margin-top:4px}
+.cover-meta{display:flex;gap:20px;margin-top:18px;flex-wrap:wrap}
+.meta-item strong{display:block;font-size:12px;color:var(--white)}
+.meta-item span{font-size:11px;color:var(--muted)}
+.cover-right{width:240px;background:rgba(232,64,42,.05);border-left:1px solid rgba(232,64,42,.15);padding:24px 20px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.cover-right .sec-lbl{margin-bottom:4px}
+.team-row{display:flex;align-items:center;gap:10px}
+.team-name{font-size:12px;color:#c8d4e8}
+.team-role{font-size:10px;color:var(--muted);font-family:var(--mono)}
+/* project divider slide */
+.proj-div{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;text-align:center;background:linear-gradient(135deg,rgba(37,99,235,.08) 0%,transparent 60%)}
+.proj-div-num{font-family:var(--mono);font-size:11px;color:#3b82f6;text-transform:uppercase;letter-spacing:.1em}
+.proj-div-title{font-size:32px;font-weight:600;line-height:1.15;max-width:500px}
+.proj-div-title span{color:#3b82f6}
+/* OKR */
+.okr{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:7px;padding:11px 13px;margin-bottom:7px}
+.okr-lbl{font-size:9px;font-family:var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+.okr-t{font-size:12px;font-weight:500;color:var(--white);margin-bottom:6px}
+.kr{display:flex;gap:7px;margin-top:4px}
+.kr-dot{width:4px;height:4px;border-radius:50%;background:var(--accent2);margin-top:5px;flex-shrink:0}
+.kr p{font-size:11px;color:#c8d4e8;line-height:1.4}
+/* Budget */
+.bud-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:5px 10px;border-bottom:1px solid rgba(255,255,255,.05);font-size:11px}
+.bud-item{color:#c8d4e8}
+.bud-range{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.bud-sub{background:rgba(255,255,255,.05);border-radius:4px;padding:5px 10px;display:grid;grid-template-columns:1fr auto;font-size:11px;font-weight:500;margin-top:4px}
+.total-box{background:rgba(232,64,42,.1);border:1px solid rgba(232,64,42,.3);border-radius:6px;padding:10px 13px;display:flex;justify-content:space-between;align-items:center}
+/* Gantt */
+.gantt-wrap{overflow:hidden;flex:1;display:flex;flex-direction:column;gap:0}
+.gantt-head{display:grid;font-size:10px;font-family:var(--mono);color:var(--muted);padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0}
+.gantt-row{display:grid;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:11px}
+.gantt-label{color:#c8d4e8;font-size:11px;padding-right:6px}
+.gantt-phase{color:var(--muted);font-size:10px;font-family:var(--mono)}
+.g-bar{height:10px;border-radius:4px;position:relative}
+/* arch diagram */
+.arch-layer{border:1px solid rgba(255,255,255,.1);border-radius:7px;padding:10px 14px;display:flex;align-items:flex-start;gap:14px}
+.arch-layer-lbl{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:4px;flex-shrink:0;min-width:80px;text-align:center;margin-top:2px}
+.arch-items{display:flex;flex-wrap:wrap;gap:6px}
+.arch-chip{font-size:11px;color:#c8d4e8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:4px 9px}
+/* next steps */
+.next{display:flex;gap:10px;padding:8px 12px;background:rgba(255,255,255,.04);border-radius:6px;border-left:3px solid var(--accent2);margin-bottom:6px}
+.next-n{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--accent2);line-height:1.1}
+.next-t{font-size:12px;font-weight:500;color:var(--white);margin-bottom:2px}
+.next-d{font-size:11px;color:#c8d4e8;line-height:1.4}
+/* close */
+.close-big{font-size:32px;font-weight:600;line-height:1.2;max-width:450px}
+.close-big span{color:var(--accent)}
+/* predio diagram */
+.predio{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);border-radius:8px;position:relative;overflow:hidden}
+.predio-room{position:absolute;border:1px solid rgba(255,255,255,.3);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;text-align:center;font-family:var(--mono)}
+.predio-cam{position:absolute;width:16px;height:16px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;z-index:2;color:var(--white)}
+.predio-sensor{position:absolute;width:10px;height:10px;background:var(--accent2);border-radius:2px;z-index:2}
+/* scrollable inner */
+.scrollable{overflow-y:auto;flex:1;min-height:0}
+.scrollable::-webkit-scrollbar{width:4px}
+.scrollable::-webkit-scrollbar-track{background:transparent}
+.scrollable::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:2px}
+/* Project B accent */
+.stripe-b{border-bottom:2px solid #3b82f6}
+.card-bb{border-left:3px solid #3b82f6}
+.flow-arrow{text-align:center;font-size:18px;color:var(--muted);line-height:1;flex-shrink:0}
+.flow-box{background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.3);border-radius:6px;padding:10px 14px;text-align:center}
+.flow-box h5{font-size:12px;font-weight:500;color:#93c5fd;margin-bottom:4px}
+.flow-box p{font-size:11px;color:#c8d4e8;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+<div class="progress-bar"><div class="progress-fill" id="prog" style="width:4.17%"></div></div>
+ 
+<!-- ===== PROYECTO A ===== -->
+ 
+<!-- S01: Carátula -->
+<div class="slide active" id="s1">
+<div class="cover-wrap">
+<div class="cover-left">
+<div><div class="cover-pill">Evaluación de Proyectos · 7mo Informática 2026</div></div>
+<div class="cover-title">Sistema de seguridad y control interno<br><span>Grupo Scout San Leonardo Murialdo</span></div>
+<div class="cover-sub">Proyecto A — Hardware · Primera presentación · Mayo 2026</div>
+<div class="cover-meta">
+<div class="meta-item"><strong>Ente externo</strong><span>Grupo Scout San Leonardo Murialdo</span></div>
+<div class="meta-item"><strong>Foco principal</strong><span>Depósito, trazabilidad y evidencia</span></div>
+<div class="meta-item"><strong>Presentación</strong><span>~12 minutos · 2 proyectos</span></div>
+</div>
+</div>
+<div class="cover-right">
+<div class="sec-lbl">Equipo</div>
+<div class="team-row"><div class="av av-pm">GM</div><div><div class="team-name">Gonzalo Mogni</div><div class="team-role">PM · UX · Red</div></div></div>
+<div class="team-row"><div class="av av-doc">LA</div><div><div class="team-name">Leandro Amodeo</div><div class="team-role">Documentación · Análisis</div></div></div>
+<div class="divider"></div>
+<div class="sec-lbl">Materia</div>
+<div style="font-size:12px;color:#c8d4e8">Evaluación de Proyectos<br><span style="color:var(--muted)">Prof. Pedaci, Lourdes</span></div>
+<div class="divider"></div>
+<div class="sec-lbl">Dos proyectos</div>
+<div style="display:flex;flex-direction:column;gap:5px">
+<span class="proj-a">Proyecto A — Hardware</span>
+<span class="proj-b">Proyecto B — Software</span>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S02: Caso de uso -->
+<div class="slide" id="s2">
+<div class="slide-stripe"><span class="stripe-tag">E01 — Identificación del problema</span><div class="stripe-right"><span class="proj-a">Proyecto A</span><span class="stripe-num">02 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">Caso de uso: Lo que nos dijo Gabriel Cuttitta</div>
+<div class="slide-sub">Dirigente scout · Primera y segunda entrevista · Embudo + Sondeo progresivo</div>
+<div class="cols c2" style="flex:1;min-height:0">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="card card-r">
+<h4>Usuario entrevistado</h4>
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+<div class="av av-pm" style="width:42px;height:42px;font-size:14px">GC</div>
+<div>
+<p style="color:var(--white);font-weight:500;font-size:13px">Gabriel Cuttitta</p>
+<p>Dirigente del Grupo Scout</p>
+<div style="margin-top:4px"><span class="badge br">Nivel tecnológico: 2/5</span></div>
+</div>
+<div class="missing" style="margin-left:auto;align-self:flex-start">FOTO: reservar espacio</div>
+</div>
+<div class="divider" style="margin:4px 0"></div>
+<p>Secundario completo · usa notebook y celular · <span class="highlight">9 personas con acceso sin jerarquía formal</span></p>
+</div>
+<div class="card card-b">
+<h4>El predio — datos físicos</h4>
+<p><span class="highlight">42 m × 10 m</span> · 1 única entrada principal</p>
+<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:5px">
+<span class="badge bb">Base Manada</span><span class="badge bb">Base Unidad</span><span class="badge bb">Base Caminante</span><span class="badge br">Depósito ★ crítico</span><span class="badge bg">Kraal Rover</span>
+</div>
+<p style="margin-top:7px;font-size:11px;color:var(--muted)">Depósito: sector superior derecho · mayor valor · sin protección específica<br>Kraal: separado ~3 m del depósito · futura infraestructura de red</p>
+</div>
+<div class="card">
+<h4>Infraestructura actual</h4>
+<p>Alimentación: <span class="highlight">220 V disponible</span> · Sin generador<br>Sin red dedicada · Sin sistema de alarma · Sin cámaras</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="sec-lbl">Síntomas relevados en entrevista — primero escuchamos</div>
+<table style="flex:1">
+<thead><tr><th>Lo que dijo Gabriel</th><th>Contexto</th></tr></thead>
+<tbody>
+<tr><td class="sym-r">"El depósito es el lugar más sensible"</td><td>Guarda los elementos de mayor valor del grupo</td></tr>
+<tr><td class="sym-r">"Hay circulación interna sin trazabilidad"</td><td>No se sabe quién estuvo ni cuándo</td></tr>
+<tr><td class="sym-r">"Hay movimiento nocturno frecuente"</td><td>No hay forma de verificarlo ni registrarlo</td></tr>
+<tr><td class="sym-r">"No existe monitoreo visual real"</td><td>Cero cámaras, cero grabación, cero evidencia</td></tr>
+<tr><td class="sym-r">"Necesito poder revisar eventos"</td><td>Requiere acceso remoto y grabación</td></tr>
+<tr><td class="sym-r">"No hay respaldo si se va la luz"</td><td>Relevado en segunda entrevista</td></tr>
+<tr><td class="sym-r">"Me interesa resistencia al exterior"</td><td>Cámaras contra agua, polvo, intemperie</td></tr>
+</tbody>
+</table>
+<div style="background:rgba(232,64,42,.07);border:1px solid rgba(232,64,42,.2);border-radius:5px;padding:7px 11px;font-size:11px;color:#ff9a8a">
+Metodología: primero mostramos qué dijo el entrevistado. Recién después derivamos el problema. No se escribe una línea técnica antes de la entrevista.
+</div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S03: Del síntoma a la causa real -->
+<div class="slide" id="s3">
+<div class="slide-stripe"><span class="stripe-tag">E01 — Análisis de entrevistas</span><div class="stripe-right"><span class="proj-a">Proyecto A</span><span class="stripe-num">03 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">Del síntoma a la causa real</div>
+<div class="slide-sub">Tres entrevistas · proceso de descubrimiento y refinamiento · la 3ª define la arquitectura final</div>
+<div style="flex:1;overflow:hidden;display:flex;flex-direction:column;gap:10px">
+<table>
+<thead><tr><th style="width:30%">Síntoma (lo que dijo Gabriel)</th><th style="width:30%">Causa raíz identificada</th><th>Solución técnica derivada</th></tr></thead>
+<tbody>
+<tr><td class="sym-r">"El depósito es lo más vulnerable"</td><td style="color:#c8d4e8">Sin protección específica ni visión directa</td><td class="sym-g">Cámara en Kraal apuntando al depósito + sensor magnético en su puerta</td></tr>
+<tr><td class="sym-r">"No sé quién estuvo ni cuándo"</td><td style="color:#c8d4e8">Sin registro de acceso · sin trazabilidad · sin evidencia</td><td class="sym-g">NVR con grabación continua + sensores magnéticos en 5 puertas</td></tr>
+<tr><td class="sym-r">"No hay forma de verificar el movimiento nocturno"</td><td style="color:#c8d4e8">Sin monitoreo visual real · sin alarma</td><td class="sym-g">4 cámaras IP con IR nocturno + central DSC con sirena</td></tr>
+<tr><td class="sym-r">"La entrada es un punto ciego"</td><td style="color:#c8d4e8">Un solo acceso físico sin control ni retardo lógico</td><td class="sym-g">Doble barrera infrarroja + retardo de 5 min ante activación simultánea</td></tr>
+<tr><td class="sym-r">"No puedo monitorear si no estoy"</td><td style="color:#c8d4e8">Sin conectividad ni acceso remoto configurado</td><td class="sym-g">Internet desde Kraal + app Hik-Connect en celular</td></tr>
+<tr><td class="sym-r">"Si se va la luz, perdemos todo"</td><td style="color:#c8d4e8">Sin continuidad eléctrica · sin respaldo</td><td class="sym-g">UPS 1000 VA junto al NVR dentro del depósito</td></tr>
+</tbody>
+</table>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;flex-shrink:0">
+<div class="card" style="border-top:2px solid var(--accent)">
+<h4>1ª Entrevista</h4>
+<p>Dimensiones · zonas vulnerables · ausencia de monitoreo · necesidades generales</p>
+</div>
+<div class="card" style="border-top:2px solid var(--accent2)">
+<h4>2ª Entrevista</h4>
+<p>Cableado · calidad visual · acceso compartido · ausencia de respaldo eléctrico</p>
+</div>
+<div class="card" style="border-top:2px solid var(--green)">
+<h4>3ª Entrevista ← versión válida</h4>
+<p>Redefine arquitectura. Incorpora: NVR, UPS, alarma DSC, sensores, barreras IR</p>
+</div>
+</div>
+<div style="background:rgba(232,64,42,.07);border:1px solid rgba(232,64,42,.18);border-radius:5px;padding:7px 11px;font-size:11px;color:#ff9a8a;flex-shrink:0">
+Cada RF se puede trazar hasta una respuesta concreta de entrevista. Si no puede trazarse, no tiene razón de existir.
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S04: Arquitectura / datos / perfil -->
+<div class="slide" id="s4">
+<div class="slide-stripe"><span class="stripe-tag">E01 — Datos medibles · Perfil · Arquitectura</span><div class="stripe-right"><span class="proj-a">Proyecto A</span><span class="stripe-num">04 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">Arquitectura preliminar · Datos medibles · Perfil</div>
+<div class="slide-sub">Propuesta surgida de la 3ª entrevista · sujeta a validación in situ</div>
+<div class="cols c2" style="flex:1;min-height:0">
+<!-- Predio diagram -->
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="sec-lbl">Plano esquemático del predio (42 × 10 m)</div>
+<div class="predio" style="height:200px">
+<!-- rooms -->
+<div class="predio-room" style="left:2%;top:15%;width:28%;height:70%;background:rgba(37,99,235,.12);color:#93c5fd">Base<br>Manada</div>
+<div class="predio-room" style="left:31%;top:15%;width:28%;height:70%;background:rgba(37,99,235,.12);color:#93c5fd">Base<br>Unidad</div>
+<div class="predio-room" style="left:60%;top:15%;width:22%;height:70%;background:rgba(37,99,235,.12);color:#93c5fd">Base<br>Caminante</div>
+<div class="predio-room" style="right:2%;top:5%;width:12%;height:38%;background:rgba(232,64,42,.2);color:#ff9a8a;font-size:8px">Depósito<br>★</div>
+<div class="predio-room" style="right:2%;bottom:8%;width:12%;height:30%;background:rgba(22,163,74,.15);color:#86efac;font-size:8px">Kraal<br>Rover</div>
+<!-- entrance -->
+<div style="position:absolute;bottom:0;left:45%;width:10%;height:8%;background:rgba(245,166,35,.3);border-radius:3px 3px 0 0;font-size:8px;font-family:var(--mono);color:var(--accent2);display:flex;align-items:center;justify-content:center">ENTRADA</div>
+<!-- cameras -->
+<div class="predio-cam" style="bottom:5%;left:1%;font-size:7px" title="Cámara A ext izq">A</div>
+<div class="predio-cam" style="bottom:5%;right:16%;font-size:7px" title="Cámara B ext der">B</div>
+<div class="predio-cam" style="top:12%;left:58%;background:#f59e0b;font-size:7px" title="Cámara int Caminante">C</div>
+<div class="predio-cam" style="top:45%;right:2%;background:#3b82f6;font-size:7px" title="Cámara int Kraal→Depósito">D</div>
+<!-- sensors -->
+<div class="predio-sensor" style="left:15%;top:12%"></div>
+<div class="predio-sensor" style="left:44%;top:12%"></div>
+<div class="predio-sensor" style="left:71%;top:12%"></div>
+<div class="predio-sensor" style="right:3%;top:44%"></div>
+<div class="predio-sensor" style="right:3%;top:75%"></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:2px">
+<span style="font-size:10px;color:#c8d4e8">🔴 Cám. A–B: exterior · 🟡 Cám. C: Caminante interior · 🔵 Cám. D: Kraal→Depósito</span>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:4px">
+<div class="card" style="text-align:center;padding:8px">
+<div class="big" style="font-size:20px">4</div><div class="sm">cámaras IP</div>
+</div>
+<div class="card" style="text-align:center;padding:8px">
+<div class="big" style="font-size:20px">5</div><div class="sm">sensores mag.</div>
+</div>
+<div class="card" style="text-align:center;padding:8px">
+<div class="big" style="font-size:20px">9</div><div class="sm">personas acceso</div>
+</div>
+</div>
+</div>
+<!-- right col -->
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="sec-lbl">Perfil de usuario principal</div>
+<div class="card card-r">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:7px">
+<div class="av av-pm" style="width:38px;height:38px">GC</div>
+<div><p style="color:var(--white);font-weight:500">Gabriel Cuttitta</p><p class="team-role">Dirigente scout · acceso total</p></div>
+</div>
+<div class="divider" style="margin-bottom:7px"></div>
+<ul><li>Nivel tecnológico: <span class="highlight">2/5</span> → interfaz simple</li><li>Usa notebook y celular · acceso remoto requerido</li><li>Sin jerarquía formal actual con las otras 8 personas</li></ul>
+</div>
+<div class="sec-lbl">Arquitectura técnica final (3ª entrevista)</div>
+<div class="card card-g">
+<h4>Videovigilancia</h4>
+<p>4× cam IP Hikvision 4MP · visión nocturna IR · IP67<br>NVR Hikvision dentro del depósito · UPS 1000 VA junto al NVR</p>
+</div>
+<div class="card card-a">
+<h4>Alarma DSC + Sensores</h4>
+<p>Central DSC 6–8 zonas · teclado LCD · sirena int/ext<br>5 sensores magnéticos: Manada, Unidad, Caminante, Kraal, Depósito</p>
+</div>
+<div class="card card-b">
+<h4>Control de acceso · Red</h4>
+<p>2 barreras IR en entrada · distinta altura · retardo 5 min<br>Internet desde Kraal Rover · app Hik-Connect para acceso remoto</p>
+</div>
+<div class="missing">Entrevista pendiente: otros 8 dirigentes con acceso</div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S05: RF y RHW -->
+<div class="slide" id="s5">
+<div class="slide-stripe"><span class="stripe-tag">E03 — Requerimientos funcionales y hardware</span><div class="stripe-right"><span class="proj-a">Proyecto A</span><span class="stripe-num">05 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">Requerimientos funcionales y de hardware</div>
+<div class="slide-sub">Cada RF / RHW se puede trazar a una respuesta concreta de entrevista · si no puede, no existe</div>
+<div class="cols c2" style="flex:1;min-height:0">
+<div class="scrollable" style="display:flex;flex-direction:column;gap:5px;padding-right:4px">
+<div class="sec-lbl">RF — Funcionales</div>
+<div class="rf"><div class="rf-c">RF01</div><div><div class="rf-t">Monitoreo visual interior</div><div class="rf-d">Cámaras C y D cubriendo interior del predio y depósito</div></div><span class="badge br">Alta</span></div>
+<div class="rf"><div class="rf-c">RF02</div><div><div class="rf-t">Monitoreo visual exterior</div><div class="rf-d">Cámaras A y B en esquinas, miradas hacia la calle, visibles entre sí</div></div><span class="badge br">Alta</span></div>
+<div class="rf"><div class="rf-c">RF03</div><div><div class="rf-t">Grabación centralizada</div><div class="rf-d">NVR con grabación continua · disco 1 TB · ≥7 días de retención</div></div><span class="badge br">Alta</span></div>
+<div class="rf"><div class="rf-c">RF04</div><div><div class="rf-t">Acceso remoto</div><div class="rf-d">Visualización desde celular/notebook via internet · múltiples usuarios</div></div><span class="badge br">Alta</span></div>
+<div class="rf"><div class="rf-c">RF05</div><div><div class="rf-t">Registro de eventos</div><div class="rf-d">Log de activaciones de sensores y alarma · consultable remotamente</div></div><span class="badge ba">Media</span></div>
+<div class="rf"><div class="rf-c">RF06</div><div><div class="rf-t">Detección de apertura de puertas</div><div class="rf-d">5 sensores magnéticos integrados a central DSC · 5 puertas</div></div><span class="badge br">Alta</span></div>
+<div class="rf"><div class="rf-c">RF07</div><div><div class="rf-t">Cobertura de accesos relevantes</div><div class="rf-d">100% de puertas internas con sensor · entrada con doble barrera IR</div></div><span class="badge ba">Media</span></div>
+<div class="rf"><div class="rf-c">RF08</div><div><div class="rf-t">Reducción de puntos ciegos</div><div class="rf-d">0 puntos ciegos en accesos internos tras instalación</div></div><span class="badge ba">Media</span></div>
+</div>
+<div class="scrollable" style="display:flex;flex-direction:column;gap:5px;padding-right:4px">
+<div class="sec-lbl">RHW — Hardware</div>
+<div class="rf"><div class="rf-c">RHW01</div><div><div class="rf-t">Cámaras IP exteriores</div><div class="rf-d">Hikvision 4 MP · IP67 · visión nocturna IR · grabación continua</div></div><span class="badge br">Alta</span></div>
+<div class="rf"><div class="rf-c">RHW02</div><div><div class="rf-t">NVR Hikvision 4 canales</div><div class="rf-d">Dentro del depósito · escalable · interfaz Hik-Connect</div></div><span class="badge br">Alta</span></div>
+<div class="rf"><div class="rf-c">RHW03</div><div><div class="rf-t">UPS 1000 VA</div><div class="rf-d">Junto al NVR · continuidad ≥15 min ante corte · protección eléctrica</div></div><span class="badge br">Alta</span></div>
+<div class="rf"><div class="rf-c">RHW04</div><div><div class="rf-t">5 sensores magnéticos</div><div class="rf-d">Manada · Unidad · Caminante · Kraal · Depósito (no se incluye baño)</div></div><span class="badge br">Alta</span></div>
+<div class="rf"><div class="rf-c">RHW05</div><div><div class="rf-t">Barrera infrarroja doble</div><div class="rf-d">Entrada principal · 2 sensores a distinta altura · retardo lógico 5 min</div></div><span class="badge ba">Media</span></div>
+<div class="rf"><div class="rf-c">RHW06</div><div><div class="rf-t">Conectividad desde Kraal</div><div class="rf-d">Router/switch PoE en Kraal Rover · distribución interna de red · Cat6</div></div><span class="badge br">Alta</span></div>
+<div class="rf"><div class="rf-c">RHW07</div><div><div class="rf-t">Central DSC 6–8 zonas</div><div class="rf-d">Con teclado LCD · sirena interior y exterior · batería de respaldo</div></div><span class="badge br">Alta</span></div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S06: RNF y alcance -->
+<div class="slide" id="s6">
+<div class="slide-stripe"><span class="stripe-tag">E03 — RNF y alcance</span><div class="stripe-right"><span class="proj-a">Proyecto A</span><span class="stripe-num">06 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">Requerimientos no funcionales y alcance</div>
+<div class="slide-sub">Los RNF describen <em>cómo debe operar</em> el sistema · clasificados por dominio</div>
+<div class="cols c2" style="flex:1;min-height:0">
+<div class="scrollable" style="display:flex;flex-direction:column;gap:5px;padding-right:4px">
+<div class="sec-lbl">Requerimientos no funcionales (RNF)</div>
+<div class="rf"><div class="rf-c">RNF-01</div><div><div class="rf-t">Operación 24/7 continua</div><div class="rf-d">Sin ventanas de inactividad programadas</div></div><span class="badge bw">operación</span></div>
+<div class="rf"><div class="rf-c">RNF-02</div><div><div class="rf-t">Instalación cableada</div><div class="rf-d">Cámaras por cable para confiabilidad · WiFi solo para acceso remoto</div></div><span class="badge bw">plataforma</span></div>
+<div class="rf"><div class="rf-c">RNF-03</div><div><div class="rf-t">Resistencia exterior ≥ IP66</div><div class="rf-d">Cámaras exteriores contra agua, polvo e intemperie</div></div><span class="badge bw">plataforma</span></div>
+<div class="rf"><div class="rf-c">RNF-04</div><div><div class="rf-t">Acceso compartido multiusuario</div><div class="rf-d">Al menos 3 usuarios con acceso simultáneo al NVR via app</div></div><span class="badge bw">seguridad</span></div>
+<div class="rf"><div class="rf-c">RNF-05</div><div><div class="rf-t">Continuidad ante corte eléctrico</div><div class="rf-d">UPS garantiza operación ≥15 min · sin generador disponible</div></div><span class="badge bw">conectividad</span></div>
+<div class="rf"><div class="rf-c">RNF-06</div><div><div class="rf-t">Escalabilidad</div><div class="rf-d">NVR con canales adicionales disponibles para futuras expansiones</div></div><span class="badge bw">escalabilidad</span></div>
+<div class="rf"><div class="rf-c">RNF-07</div><div><div class="rf-t">Usabilidad para nivel 2/5</div><div class="rf-d">Tiempo de aprendizaje ≤30 min para flujo básico · app oficial Hik-Connect</div></div><span class="badge bw">usabilidad</span></div>
+<div class="rf"><div class="rf-c">RNF-08</div><div><div class="rf-t">Mantenibilidad</div><div class="rf-d">Componentes con disponibilidad local · repuestos accesibles en el mercado</div></div><span class="badge bw">mantenimiento</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="sec-lbl">Alcance del proyecto</div>
+<div class="card card-g">
+<h4>El sistema HARÁ</h4>
+<ul style="gap:4px">
+<li>Monitoreo visual interior y exterior (4 cámaras)</li>
+<li>Grabación centralizada en NVR dentro del depósito</li>
+<li>Acceso remoto desde celular y notebook</li>
+<li>Detección de apertura en 5 puertas críticas</li>
+<li>Alarma DSC con sirena ante intrusión</li>
+<li>Control de acceso con retardo en entrada principal</li>
+<li>Continuidad básica con UPS ante corte</li>
+</ul>
+</div>
+<div class="card" style="border-left:3px solid #ef4444">
+<h4 style="color:#ff9a8a">El sistema NO HARÁ</h4>
+<ul style="gap:4px">
+<li>Control biométrico de acceso</li>
+<li>App móvil propia (usa la oficial de Hikvision)</li>
+<li>Automatización de puertas</li>
+<li>Integración con sistema de gestión interna del grupo</li>
+<li>Generación de informes automatizados</li>
+</ul>
+</div>
+<div class="missing">FALTA CONFIRMAR: ubicación exacta de la central DSC</div>
+<div class="missing">FALTA CONFIRMAR: modelo exacto de barreras infrarrojas</div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S07: OKRs -->
+<div class="slide" id="s7">
+<div class="slide-stripe"><span class="stripe-tag">E01–E03 — OKRs</span><div class="stripe-right"><span class="proj-a">Proyecto A</span><span class="stripe-num">07 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">Objetivos y resultados clave (OKRs)</div>
+<div class="slide-sub">Objetivo = meta inspiradora · KR = métrica con número · Sin número no es un KR</div>
+<div class="cols c2" style="flex:1;min-height:0">
+<div style="display:flex;flex-direction:column;gap:7px">
+<div class="okr">
+<div class="okr-lbl">Objetivo 1</div>
+<div class="okr-t">Eliminar la vulnerabilidad del depósito</div>
+<div class="kr"><div class="kr-dot"></div><p>KR1: Cámara D operativa apuntando al depósito antes de cierre del proyecto</p></div>
+<div class="kr"><div class="kr-dot"></div><p>KR2: Sensor magnético en puerta del depósito integrado a DSC y funcional</p></div>
+<div class="kr"><div class="kr-dot"></div><p>KR3: NVR con grabación continua ≥7 días instalado dentro del depósito</p></div>
+</div>
+<div class="okr">
+<div class="okr-lbl">Objetivo 2</div>
+<div class="okr-t">Generar evidencia visual de todos los accesos</div>
+<div class="kr"><div class="kr-dot"></div><p>KR1: 0 puntos ciegos en accesos internos al finalizar la instalación</p></div>
+<div class="kr"><div class="kr-dot"></div><p>KR2: 100% de las 5 puertas monitoreadas con sensor magnético activo</p></div>
+</div>
+<div class="okr">
+<div class="okr-lbl">Objetivo 3</div>
+<div class="okr-t">Mejorar trazabilidad y control de accesos</div>
+<div class="kr"><div class="kr-dot"></div><p>KR1: Todo evento de apertura registrado en log de la central DSC</p></div>
+<div class="kr"><div class="kr-dot"></div><p>KR2: Gabriel puede revisar eventos remotamente en ≤3 pasos desde el celular</p></div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:7px">
+<div class="okr">
+<div class="okr-lbl">Objetivo 4</div>
+<div class="okr-t">Permitir monitoreo remoto a los dirigentes</div>
+<div class="kr"><div class="kr-dot"></div><p>KR1: Al menos 3 usuarios configurados con acceso simultáneo al NVR</p></div>
+<div class="kr"><div class="kr-dot"></div><p>KR2: Gabriel accede al feed en vivo desde el celular en ≤3 pasos</p></div>
+</div>
+<div class="okr">
+<div class="okr-lbl">Objetivo 5 — continuidad</div>
+<div class="okr-t">Sistema confiable ante corte eléctrico</div>
+<div class="kr"><div class="kr-dot"></div><p>KR1: UPS mantiene NVR operativo ≥15 min ante corte total (prueba controlada)</p></div>
+<div class="kr"><div class="kr-dot"></div><p>KR2: Alarma DSC operativa con batería de respaldo independiente al 100%</p></div>
+</div>
+<div class="okr">
+<div class="okr-lbl">Objetivo 6 — usabilidad</div>
+<div class="okr-t">Gabriel opera el sistema cómodamente</div>
+<div class="kr"><div class="kr-dot"></div><p>KR1: Tiempo de aprendizaje ≤30 min para flujo básico de monitoreo</p></div>
+<div class="kr"><div class="kr-dot"></div><p>KR2: Dificultad percibida ≤2/5 en prueba posterior a la puesta en marcha (Likert)</p></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S08: Equipo -->
+<div class="slide" id="s8">
+<div class="slide-stripe"><span class="stripe-tag">Gestión — Equipo de trabajo</span><div class="stripe-right"><span class="proj-a">Proyecto A</span><span class="stripe-num">08 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">El equipo de trabajo</div>
+<div class="slide-sub">7mo Informática · 2 integrantes · roles diferenciados</div>
+<div class="cols c2" style="flex:1;gap:16px;align-items:stretch">
+<div class="card" style="border:1px solid rgba(232,64,42,.35);display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:12px">
+<div class="av av-pm" style="width:48px;height:48px;font-size:16px">GM</div>
+<div><p style="font-size:14px;font-weight:500;color:var(--white)">Gonzalo Mogni</p><p class="team-role">Project Manager</p></div>
+</div>
+<div class="divider"></div>
+<div><div class="sec-lbl" style="margin-bottom:6px">Responsabilidades</div>
+<ul style="gap:5px">
+<li>Gestión general del proyecto</li>
+<li>Coordinación de entrevistas con Gabriel</li>
+<li>GANTT y control de cambios</li>
+<li>Diseño UX y experiencia de usuario</li>
+<li>Infraestructura de red (parcial)</li>
+<li>Soporte técnico (parcial)</li>
+<li>Comunicación con el ente externo</li>
+</ul>
+</div>
+<div style="margin-top:auto;display:flex;gap:5px;flex-wrap:wrap"><span class="badge br">PM</span><span class="badge ba">UX</span><span class="badge bg">Red</span><span class="badge bb">Soporte</span></div>
+<div>
+<div class="sec-lbl" style="margin-bottom:5px">Horas estimadas</div>
+<table style="font-size:11px">
+<thead><tr><th>Rol</th><th>Estimado</th><th>Completo</th><th>Faltante</th></tr></thead>
+<tbody>
+<tr><td>Coordinación</td><td>14 h</td><td>14 h</td><td>0</td></tr>
+<tr><td>Infraestructura red</td><td>12 h</td><td>7 h</td><td>5 h</td></tr>
+<tr><td>Soporte técnico</td><td>10 h</td><td>3 h</td><td>7 h</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="card" style="border:1px solid rgba(37,99,235,.35);display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:12px">
+<div class="av av-doc" style="width:48px;height:48px;font-size:16px">LA</div>
+<div><p style="font-size:14px;font-weight:500;color:var(--white)">Leandro Amodeo</p><p class="team-role">Analista funcional</p></div>
+</div>
+<div class="divider"></div>
+<div><div class="sec-lbl" style="margin-bottom:6px">Responsabilidades</div>
+<ul style="gap:5px">
+<li>Documentación técnica completa</li>
+<li>Análisis funcional de requerimientos</li>
+<li>Trazabilidad RF / RHW / RNF ↔ entrevista</li>
+<li>Redacción de casos de uso</li>
+<li>Soporte técnico</li>
+<li>Control de versiones documentales</li>
+</ul>
+</div>
+<div style="margin-top:auto;display:flex;gap:5px;flex-wrap:wrap"><span class="badge bb">Documentación</span><span class="badge ba">Análisis</span><span class="badge bg">Soporte</span></div>
+<div>
+<div class="sec-lbl" style="margin-bottom:5px">Horas estimadas</div>
+<table style="font-size:11px">
+<thead><tr><th>Rol</th><th>Estimado</th><th>Completo</th><th>Faltante</th></tr></thead>
+<tbody>
+<tr><td>Documentación</td><td>18 h</td><td>10 h</td><td>8 h</td></tr>
+<tr><td>Análisis funcional</td><td>14 h</td><td>8 h</td><td>6 h</td></tr>
+<tr><td>Soporte técnico</td><td>8 h</td><td>2 h</td><td>6 h</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S09: Presupuesto y tech stack -->
+<div class="slide" id="s9">
+<div class="slide-stripe"><span class="stripe-tag">Viabilidad económica</span><div class="stripe-right"><span class="proj-a">Proyecto A</span><span class="stripe-num">09 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">Presupuesto estimado y tech stack</div>
+<div class="slide-sub">Valores en ARS · Cotización Mayo 2026 · Rangos mínimo–máximo</div>
+<div class="cols c2" style="flex:1;min-height:0">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="card card-b">
+<h4>Videovigilancia</h4>
+<div class="bud-row"><span class="bud-item">4× Cámara IP Hikvision 4 MP</span><span class="bud-range">$440.000 – $620.000</span></div>
+<div class="bud-row"><span class="bud-item">NVR Hikvision 4 canales</span><span class="bud-range">$150.000 – $240.000</span></div>
+<div class="bud-row"><span class="bud-item">Disco 1 TB vigilancia</span><span class="bud-range">$65.000 – $95.000</span></div>
+<div class="bud-row"><span class="bud-item">UPS 1000 VA</span><span class="bud-range">$90.000 – $135.000</span></div>
+<div class="bud-row"><span class="bud-item">Cableado e instalación</span><span class="bud-range">$120.000 – $220.000</span></div>
+<div class="bud-sub"><span>Subtotal videovigilancia</span><span style="color:var(--white)">$865.000 – $1.310.000</span></div>
+</div>
+<div class="card card-a">
+<h4>Sistema de alarma DSC</h4>
+<div class="bud-row"><span class="bud-item">Central DSC 6–8 zonas</span><span class="bud-range">$120.000 – $220.000</span></div>
+<div class="bud-row"><span class="bud-item">Teclado DSC LCD</span><span class="bud-range">$60.000 – $110.000</span></div>
+<div class="bud-row"><span class="bud-item">5× Sensor magnético</span><span class="bud-range">$60.000 – $110.000</span></div>
+<div class="bud-row"><span class="bud-item">Sirena interior/exterior</span><span class="bud-range">$35.000 – $80.000</span></div>
+<div class="bud-row"><span class="bud-item">Instalación y cableado alarma</span><span class="bud-range">$80.000 – $160.000</span></div>
+<div class="bud-sub"><span>Subtotal alarma DSC</span><span style="color:var(--white)">$355.000 – $680.000</span></div>
+</div>
+<div class="card card-g">
+<h4>Control de acceso</h4>
+<div class="bud-row"><span class="bud-item">2× Barrera infrarroja (entrada)</span><span class="bud-range">$70.000 – $130.000</span></div>
+</div>
+<div class="total-box">
+<span style="font-weight:500;font-size:13px">Total estimado general</span>
+<span style="font-size:17px;font-weight:600;color:var(--accent2)">$1.290.000 – $2.120.000 ARS</span>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="sec-lbl">Tech stack / hardware seleccionado</div>
+<div class="card">
+<h4>Videovigilancia</h4>
+<p><span class="badge bb">Hikvision</span> · Cámaras IP 4 MP · IR nocturno · visión en color diurna<br>NVR con interfaz Hik-Connect · app móvil oficial · acceso remoto</p>
+</div>
+<div class="card">
+<h4>Alarma y sensores</h4>
+<p><span class="badge ba">DSC PowerSeries</span> · Central 6–8 zonas expandible · teclado LCD · batería interna independiente · sirena piezoeléctrica exterior</p>
+</div>
+<div class="card">
+<h4>Red e infraestructura</h4>
+<p>Internet desde <span class="highlight">Kraal Rover</span> · switch PoE para cámaras · cableado UTP Cat6 · 220V disponible</p>
+</div>
+<div class="card">
+<h4>Control de acceso</h4>
+<p>Barreras infrarrojas duales · distinta altura · lógica retardo 5 min<br><span class="missing">FALTA CONFIRMAR: modelo exacto de barrera</span></p>
+</div>
+<div class="card" style="background:rgba(232,64,42,.07)">
+<h4>Horas hombre junior estimadas</h4>
+<table style="font-size:11px"><thead><tr><th>Rol</th><th>Total h</th><th>Completado</th></tr></thead>
+<tbody>
+<tr><td>Coordinación (PM)</td><td>14 h</td><td>14 h ✓</td></tr>
+<tr><td>Documentación</td><td>18 h</td><td>10 h</td></tr>
+<tr><td>Infraestructura red</td><td>12 h</td><td>7 h</td></tr>
+<tr><td>Soporte técnico</td><td>18 h</td><td>5 h</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>62 h</strong></td><td><strong>36 h</strong></td></tr>
+</tbody></table>
+</div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S10: Cronograma Gantt -->
+<div class="slide" id="s10">
+<div class="slide-stripe"><span class="stripe-tag">E01–E06 — Planificación temporal</span><div class="stripe-right"><span class="proj-a">Proyecto A</span><span class="stripe-num">10 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">Cronograma del proyecto 2026</div>
+<div class="slide-sub">Desde el análisis inicial en abril hasta la Expo en noviembre · Duración total: ~7 meses</div>
+<!-- GANTT visual -->
+<div class="gantt-wrap" style="flex:1">
+<div class="gantt-head" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;padding-left:4px">
+<div></div>
+<div style="text-align:center">ABR</div><div style="text-align:center">MAY</div><div style="text-align:center">JUN</div><div style="text-align:center">JUL</div><div style="text-align:center">AGO</div><div style="text-align:center">SEP–OCT</div><div style="text-align:center">NOV</div>
+</div>
+<!-- rows -->
+<div class="gantt-row" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;background:rgba(255,255,255,.04);padding:5px 4px">
+<div><div class="gantt-label" style="font-weight:500">E01</div><div class="gantt-phase">Análisis y validación</div></div>
+<div style="grid-column:2/4;padding:0 4px"><div class="g-bar" style="background:#1d9e75;width:100%"></div></div>
+<div></div><div></div><div></div><div></div><div></div>
+</div>
+<div class="gantt-row" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;padding:3px 4px">
+<div><div class="gantt-label" style="font-size:10px;color:var(--muted)">Entrevistas, perfiles,<br>benchmarking</div></div>
+<div style="grid-column:2/4;padding:0 4px"><div class="g-bar" style="background:#0f6e56;width:85%"></div></div>
+<div></div><div></div><div></div><div></div><div></div>
+</div>
+<div class="gantt-row" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;background:rgba(255,255,255,.04);padding:5px 4px">
+<div><div class="gantt-label" style="font-weight:500">1ra Pres. + Requerimientos</div></div>
+<div></div>
+<div style="grid-column:3/5;padding:0 4px"><div class="g-bar" style="background:#1d9e75;width:100%"></div></div>
+<div></div><div></div><div></div><div></div>
+</div>
+<div class="gantt-row" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;padding:3px 4px">
+<div><div class="gantt-label" style="font-size:10px;color:var(--muted)">RF, RNF, RHW, OKRs</div></div>
+<div></div>
+<div style="grid-column:3/5;padding:0 4px"><div class="g-bar" style="background:#0f6e56;width:90%"></div></div>
+<div></div><div></div><div></div><div></div>
+</div>
+<div class="gantt-row" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;background:rgba(255,255,255,.04);padding:5px 4px">
+<div><div class="gantt-label" style="font-weight:500">E03–E04</div><div class="gantt-phase">Diseño y arquitectura</div></div>
+<div></div><div></div>
+<div style="grid-column:4/6;padding:0 4px"><div class="g-bar" style="background:#185fa5"></div></div>
+<div style="padding:0 4px"><div class="g-bar" style="background:#0c447c;opacity:.7"></div></div>
+<div></div><div></div>
+</div>
+<div class="gantt-row" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;padding:3px 4px">
+<div><div class="gantt-label" style="font-size:10px;color:var(--muted)">Planos, validación ente</div></div>
+<div></div><div></div>
+<div style="grid-column:4/6;padding:0 4px"><div class="g-bar" style="background:#0c447c;width:80%"></div></div>
+<div></div><div></div><div></div>
+</div>
+<div class="gantt-row" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;background:rgba(255,255,255,.04);padding:5px 4px">
+<div><div class="gantt-label" style="font-weight:500">E05</div><div class="gantt-phase">Documentación</div></div>
+<div></div><div></div><div></div>
+<div style="padding:0 4px"><div class="g-bar" style="background:#ba7517"></div></div>
+<div style="padding:0 4px"><div class="g-bar" style="background:#ef9f27"></div></div>
+<div style="padding:0 4px"><div class="g-bar" style="background:#ba7517;opacity:.8"></div></div>
+<div></div>
+</div>
+<div class="gantt-row" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;padding:3px 4px">
+<div><div class="gantt-label" style="font-size:10px;color:var(--muted)">Validación con ente · ajustes</div></div>
+<div></div><div></div><div></div>
+<div style="padding:0 4px"><div class="g-bar" style="background:#854f0b;width:60%"></div></div>
+<div style="padding:0 4px"><div class="g-bar" style="background:#ef9f27;opacity:.6"></div></div>
+<div style="padding:0 4px"><div class="g-bar" style="background:#854f0b;width:70%"></div></div>
+<div></div>
+</div>
+<div class="gantt-row" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;background:rgba(255,255,255,.04);padding:5px 4px">
+<div><div class="gantt-label" style="font-weight:500">E06</div><div class="gantt-phase">Presentación final</div></div>
+<div></div><div></div><div></div><div></div><div></div><div></div>
+<div style="padding:0 4px"><div class="g-bar" style="background:#f5a623;box-shadow:0 0 8px rgba(245,166,35,.4)"></div></div>
+</div>
+<div style="display:flex;gap:12px;padding:8px 4px;flex-shrink:0;flex-wrap:wrap">
+<span style="font-size:10px;display:flex;align-items:center;gap:5px"><span style="width:14px;height:8px;background:#1d9e75;border-radius:3px;display:inline-block"></span>Análisis</span>
+<span style="font-size:10px;display:flex;align-items:center;gap:5px"><span style="width:14px;height:8px;background:#185fa5;border-radius:3px;display:inline-block"></span>Diseño y arquitectura</span>
+<span style="font-size:10px;display:flex;align-items:center;gap:5px"><span style="width:14px;height:8px;background:#ef9f27;border-radius:3px;display:inline-block"></span>Documentación</span>
+<span style="font-size:10px;display:flex;align-items:center;gap:5px"><span style="width:14px;height:8px;background:#f5a623;border-radius:3px;display:inline-block"></span>⚡ EXPO Nov.</span>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S11: Próximos pasos -->
+<div class="slide" id="s11">
+<div class="slide-stripe"><span class="stripe-tag">Próximos pasos</span><div class="stripe-right"><span class="proj-a">Proyecto A</span><span class="stripe-num">11 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">Próximos pasos y arquitectura por capas</div>
+<div class="slide-sub">Acciones concretas antes del próximo hito · Arquitectura técnica final validada</div>
+<div class="cols c2" style="flex:1;min-height:0">
+<div style="display:flex;flex-direction:column;gap:7px">
+<div class="sec-lbl">Próximos pasos</div>
+<div class="next"><div class="next-n">01</div><div><div class="next-t">4ª entrevista de validación con Gabriel</div><div class="next-d">Confirmar arquitectura · validar ubicaciones in situ · aprobar presupuesto</div></div></div>
+<div class="next"><div class="next-n">02</div><div><div class="next-t">Plano técnico del predio con escala</div><div class="next-d">Diagramar distribución exacta de cámaras, sensores, cableado y puntos de energía</div></div></div>
+<div class="next"><div class="next-n">03</div><div><div class="next-t">Entrevista con los otros 8 dirigentes</div><div class="next-d">¿Qué esperan del sistema? ¿Qué nivel de uso tendrían? ¿Qué información consultarían?</div></div></div>
+<div class="next"><div class="next-n">04</div><div><div class="next-t">Definición final de cableado</div><div class="next-d">Recorrido exacto · Cat6 · PoE · puntos de energía disponibles</div></div></div>
+<div class="next"><div class="next-n">05</div><div><div class="next-t">Cotización final con proveedor</div><div class="next-d">Obtener cotizaciones reales para los rangos estimados en presupuesto</div></div></div>
+<div class="next"><div class="next-n">06</div><div><div class="next-t">Confirmar modelo de barreras IR y DSC</div><div class="next-d">Cierre de arquitectura · revisión de cobertura total</div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="sec-lbl">Arquitectura por capas</div>
+<div class="arch-layer">
+<div class="arch-layer-lbl" style="background:rgba(232,64,42,.15);color:#ff9a8a">Hardware</div>
+<div class="arch-items">
+<div class="arch-chip">4× Cám IP Hikvision</div>
+<div class="arch-chip">NVR 4 canales</div>
+<div class="arch-chip">UPS 1000 VA</div>
+<div class="arch-chip">5× Sensor magnético</div>
+<div class="arch-chip">2× Barrera IR</div>
+<div class="arch-chip">Central DSC</div>
+<div class="arch-chip">Sirena int/ext</div>
+<div class="arch-chip">Switch PoE</div>
+</div>
+</div>
+<div class="arch-layer">
+<div class="arch-layer-lbl" style="background:rgba(37,99,235,.15);color:#93c5fd">Backend</div>
+<div class="arch-items">
+<div class="arch-chip">Grabación continua</div>
+<div class="arch-chip">Almacenamiento local</div>
+<div class="arch-chip">Registro de eventos</div>
+<div class="arch-chip">Admin de accesos</div>
+<div class="arch-chip">Firmware NVR</div>
+</div>
+</div>
+<div class="arch-layer">
+<div class="arch-layer-lbl" style="background:rgba(22,163,74,.15);color:#86efac">Frontend</div>
+<div class="arch-items">
+<div class="arch-chip">App Hik-Connect</div>
+<div class="arch-chip">Monitoreo en vivo</div>
+<div class="arch-chip">Revisión de eventos</div>
+<div class="arch-chip">Acceso remoto</div>
+<div class="arch-chip">Multi-usuario</div>
+</div>
+</div>
+<div class="arch-layer">
+<div class="arch-layer-lbl" style="background:rgba(245,166,35,.15);color:#fcd34d">Red</div>
+<div class="arch-items">
+<div class="arch-chip">Internet → Kraal Rover</div>
+<div class="arch-chip">Cat6 cableado</div>
+<div class="arch-chip">PoE para cámaras</div>
+<div class="arch-chip">220V disponible</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S12: Cierre Proyecto A -->
+<div class="slide" id="s12">
+<div class="slide-stripe"><span class="stripe-tag">Cierre — Proyecto A</span><div class="stripe-right"><span class="proj-a">Proyecto A</span><span class="stripe-num">12 / 24</span></div></div>
+<div class="slide-body" style="justify-content:center">
+<div style="display:flex;gap:28px;align-items:flex-start;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:18px;justify-content:center">
+<div class="close-big">Una propuesta técnica real<br>para un <span>problema real</span>.</div>
+<p style="font-size:13px;color:var(--muted);max-width:400px;line-height:1.65">El Grupo Scout tiene un predio vulnerable, sin monitoreo y sin trazabilidad. Esta propuesta cambia eso con tecnología concreta, presupuestada y validada por el propio ente en tres entrevistas.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px">
+<div class="card" style="text-align:center;padding:10px"><div class="big" style="font-size:20px">4</div><div class="sm">cámaras IP</div></div>
+<div class="card" style="text-align:center;padding:10px"><div class="big" style="font-size:20px">5</div><div class="sm">sensores mag.</div></div>
+<div class="card" style="text-align:center;padding:10px"><div class="big" style="font-size:20px">1</div><div class="sm">central DSC + UPS</div></div>
+<div class="card" style="text-align:center;padding:10px"><div class="big" style="font-size:20px">3</div><div class="sm">entrevistas</div></div>
+</div>
+<div style="background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.25);border-radius:6px;padding:10px 14px;font-size:12px;color:#93c5fd">
+→ A continuación: <strong style="color:var(--white)">Proyecto B</strong> — Sistema de inventario digital para el depósito scout
+</div>
+</div>
+<div style="width:210px;display:flex;flex-direction:column;gap:10px;justify-content:center">
+<div class="card card-r">
+<h4>Equipo</h4>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+<div class="team-row"><div class="av av-pm">GM</div><div><div class="team-name">Gonzalo Mogni</div><div class="team-role">PM · UX · Red</div></div></div>
+<div class="team-row"><div class="av av-doc">LA</div><div><div class="team-name">Leandro Amodeo</div><div class="team-role">Documentación · Análisis</div></div></div>
+</div>
+</div>
+<div class="card">
+<h4>Instituto Leonardo Murialdo</h4>
+<p>7mo Informática · 2026<br><span style="color:var(--muted)">Prof. Pedaci, Lourdes</span></p>
+<p style="margin-top:6px;color:var(--accent2)">Ente: Grupo Scout San Leonardo Murialdo</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- ===== PROYECTO B ===== -->
+ 
+<!-- S13: Carátula B -->
+<div class="slide" id="s13">
+<div class="slide-stripe stripe-b"><span class="stripe-tag">Evaluación de Proyectos · Proyecto B</span><div class="stripe-right"><span class="proj-b">Proyecto B</span><span class="stripe-num">13 / 24</span></div></div>
+<div class="cover-wrap">
+<div class="cover-left">
+<div><div class="cover-pill" style="background:rgba(37,99,235,.15);border-color:rgba(37,99,235,.35);color:#93c5fd">Proyecto B — Software · 7mo Informática 2026</div></div>
+<div class="cover-title" style="max-width:460px">Sistema de inventario digital para el <span style="color:#3b82f6">depósito scout</span></div>
+<div class="cover-sub">Grupo Scout San Leonardo Murialdo · Segunda entrega · Mayo 2026</div>
+<div class="cover-meta">
+<div class="meta-item"><strong>Ente externo</strong><span>Grupo Scout San Leonardo Murialdo</span></div>
+<div class="meta-item"><strong>Foco</strong><span>Inventario · Control de stock · Trazabilidad</span></div>
+<div class="meta-item"><strong>Stack</strong><span>Google Sheets + Apps Script</span></div>
+</div>
+</div>
+<div class="cover-right" style="background:rgba(37,99,235,.05);border-left:1px solid rgba(37,99,235,.18)">
+<div class="sec-lbl">Problema central</div>
+<div style="font-size:12px;color:#c8d4e8;line-height:1.6">El depósito del grupo scout no tiene ningún sistema de control de inventario. Cualquiera puede ingresar y retirar materiales sin registro. El último inventario tardó <span class="highlight">10 horas repartidas en 4 sábados</span>.</div>
+<div class="divider"></div>
+<div class="sec-lbl">Equipo</div>
+<div class="team-row"><div class="av av-pm">GM</div><div><div class="team-name">Gonzalo Mogni</div><div class="team-role">PM · UX</div></div></div>
+<div class="team-row"><div class="av av-doc">LA</div><div><div class="team-name">Leandro Amodeo</div><div class="team-role">Análisis · Documentación</div></div></div>
+</div>
+</div>
+</div>
+ 
+<!-- S14: Caso de uso B -->
+<div class="slide" id="s14">
+<div class="slide-stripe stripe-b"><span class="stripe-tag">E01 — Identificación del problema</span><div class="stripe-right"><span class="proj-b">Proyecto B</span><span class="stripe-num">14 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">Caso de uso: Lo que nos dijo el responsable del depósito</div>
+<div class="slide-sub">~5 años en el área · trabaja con ~25 educadores · entrevista inicial de relevamiento</div>
+<div class="cols c2" style="flex:1;min-height:0">
+<div style="display:flex;flex-direction:column;gap:9px">
+<div class="card card-bb">
+<h4>Usuario relevado</h4>
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:7px">
+<div class="av" style="background:rgba(37,99,235,.25);color:#93c5fd;width:40px;height:40px;font-size:12px">RC</div>
+<div>
+<p style="color:var(--white);font-weight:500">Responsable del depósito</p>
+<p>~5 años en el área · Grupo Scout</p>
+<span class="missing" style="margin-top:4px;display:inline-block">FALTA CONFIRMAR: nombre completo</span>
+</div>
+</div>
+<div class="divider" style="margin:4px 0"></div>
+<p>Trabaja con <span class="highlight">~25 educadores</span> · solo 5 o 6 tienen manejo digital fluido · usa computadora y celular</p>
+</div>
+<div class="card">
+<h4>Situación actual del depósito</h4>
+<ul style="gap:4px">
+<li>Control manual o inexistente</li>
+<li>Sin registro digital de movimientos</li>
+<li>Cualquiera puede ingresar sin autorización</li>
+<li>No se registra quién retira materiales</li>
+<li>Último inventario: hace <span class="highlight">más de 1 año</span></li>
+<li>Inventario manual: <span class="highlight">10 horas · 4 sábados</span></li>
+</ul>
+</div>
+<div class="card card-b" style="border-left-color:#3b82f6">
+<h4>Herramientas actuales</h4>
+<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:3px">
+<span class="badge bw">Computadora</span><span class="badge bw">Cuaderno</span><span class="badge bw">Word</span><span class="badge bw">Excel desordenado</span><span class="badge bw">Google Drive</span><span class="badge bw">Formularios (esporádico)</span>
+</div>
+<p style="margin-top:7px;font-size:11px;color:var(--muted)">Excel existe pero está desactualizado y desordenado. No hay flujo establecido.</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="sec-lbl">Síntomas relevados — primero escuchamos</div>
+<table>
+<thead><tr><th>Lo que dijo el responsable</th><th>Contexto</th></tr></thead>
+<tbody>
+<tr><td class="sym-r">"No sé exactamente qué hay en el depósito"</td><td>Sin inventario actualizado desde hace más de 1 año</td></tr>
+<tr><td class="sym-r">"Hay materiales que desaparecen y nadie sabe"</td><td>Sin registro de quién retira ni cuándo</td></tr>
+<tr><td class="sym-r">"Cualquiera entra y saca cosas"</td><td>Sin control de acceso ni autorización formal</td></tr>
+<tr><td class="sym-r">"El Excel no sirve, está todo desactualizado"</td><td>Herramienta existente pero sin flujo de uso</td></tr>
+<tr><td class="sym-r">"Hacer el inventario me lleva 4 sábados"</td><td>10 horas de trabajo manual para relevamiento básico</td></tr>
+<tr><td class="sym-r">"Los educadores no saben si algo está disponible"</td><td>Sin consulta posible · deben preguntar en persona</td></tr>
+</tbody>
+</table>
+<div class="card" style="background:rgba(37,99,235,.06);border-color:rgba(37,99,235,.2)">
+<h4 style="color:#93c5fd">Usuarios del sistema</h4>
+<p><span class="badge bb">Encargados (2–3)</span> Autorizar retiros · registrar movimientos · administrar inventario</p>
+<p style="margin-top:5px"><span class="badge bw">Educadores (25)</span> Consultar disponibilidad · solicitar materiales (solo 5–6 con manejo digital fluido)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S15: Síntoma → causa B -->
+<div class="slide" id="s15">
+<div class="slide-stripe stripe-b"><span class="stripe-tag">E01 — Análisis de la entrevista</span><div class="stripe-right"><span class="proj-b">Proyecto B</span><span class="stripe-num">15 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">Del síntoma a la causa real</div>
+<div class="slide-sub">La solución correcta ataca la causa raíz, no el síntoma visible</div>
+<div style="flex:1;overflow:hidden;display:flex;flex-direction:column;gap:10px">
+<table style="flex:1">
+<thead><tr><th style="width:30%">Síntoma relevado</th><th style="width:30%">Causa raíz</th><th>Solución técnica</th></tr></thead>
+<tbody>
+<tr><td class="sym-r">"No sé qué hay en el depósito"</td><td style="color:#c8d4e8">Sin inventario digital actualizado ni flujo de actualización</td><td class="sym-g">Planilla Google Sheets como base de datos · actualización en tiempo real</td></tr>
+<tr><td class="sym-r">"Materiales que desaparecen"</td><td style="color:#c8d4e8">Sin registro de retiros · sin responsable asignado · sin trazabilidad</td><td class="sym-g">Formulario de retiro con campos: quién, qué, cuándo, fecha devolución</td></tr>
+<tr><td class="sym-r">"Cualquiera entra y saca cosas"</td><td style="color:#c8d4e8">Sin sistema de autorización formal ni control de acceso digital</td><td class="sym-g">Flujo de solicitud + autorización por encargado · 2–3 encargados con permisos</td></tr>
+<tr><td class="sym-r">"El Excel está desactualizado"</td><td style="color:#c8d4e8">Excel no tiene flujo automático · actualización manual y costosa</td><td class="sym-g">Apps Script automatiza actualizaciones · formularios alimentan la planilla</td></tr>
+<tr><td class="sym-r">"El inventario me lleva 4 sábados"</td><td style="color:#c8d4e8">Sin sistema digital · todo es conteo físico manual</td><td class="sym-g">Stock en tiempo real · reducción de inventario manual a revisión puntual</td></tr>
+<tr><td class="sym-r">"Los educadores no saben si algo está disponible"</td><td style="color:#c8d4e8">Sin consulta posible sin intervención humana</td><td class="sym-g">Interfaz de consulta pública para educadores · búsqueda por categoría</td></tr>
+</tbody>
+</table>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;flex-shrink:0">
+<div class="card" style="background:rgba(37,99,235,.06);border-color:rgba(37,99,235,.2)">
+<h4 style="color:#93c5fd">4 sectores del depósito</h4>
+<p>El sistema debe reflejar la ubicación física en 4 sectores del depósito · cada material tiene sector asignado</p>
+<div class="missing" style="margin-top:5px">FALTA CONFIRMAR: nombres exactos de los 4 sectores</div>
+</div>
+<div class="card">
+<h4>Datos medibles — línea de base</h4>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<div style="text-align:center;padding:5px 10px"><div class="big" style="font-size:18px">10h</div><div class="sm">por inventario manual</div></div>
+<div style="text-align:center;padding:5px 10px"><div class="big" style="font-size:18px">25</div><div class="sm">educadores usuarios</div></div>
+<div style="text-align:center;padding:5px 10px"><div class="big" style="font-size:18px">0</div><div class="sm">registros de retiro actuales</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S16: Arquitectura B -->
+<div class="slide" id="s16">
+<div class="slide-stripe stripe-b"><span class="stripe-tag">E01 — Arquitectura y perfil de usuario</span><div class="stripe-right"><span class="proj-b">Proyecto B</span><span class="stripe-num">16 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">Arquitectura del sistema · Datos medibles · Perfil</div>
+<div class="slide-sub">Solución web simple basada en herramientas conocidas · Opción B — sistema completo adaptado</div>
+<div class="cols c2" style="flex:1;min-height:0">
+<div style="display:flex;flex-direction:column;gap:9px">
+<div class="sec-lbl">Flujo técnico del sistema</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div class="flow-box"><h5>Usuario (educador o encargado)</h5><p>Accede desde notebook o celular</p></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-box"><h5>Formulario web</h5><p>Consulta stock · solicita retiro · registra devolución</p></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-box"><h5>Google Apps Script</h5><p>Automatiza actualizaciones · gestiona permisos · valida autorizaciones</p></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-box"><h5>Google Sheets (base de datos)</h5><p>Inventario en tiempo real · historial de movimientos · stock por sector</p></div>
+</div>
+<div class="card" style="margin-top:2px">
+<h4>Stack técnico</h4>
+<div style="display:flex;flex-wrap:wrap;gap:5px">
+<span class="badge bg">Google Sheets</span><span class="badge ba">Apps Script</span><span class="badge bb">Formularios web</span><span class="badge bw">Google Drive</span>
+</div>
+<p style="margin-top:6px;font-size:11px">Sin costo de hosting · accesible desde cualquier dispositivo · sin instalación local</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:9px">
+<div class="sec-lbl">Perfiles de usuario</div>
+<div class="card card-bb" style="border-left-color:#3b82f6">
+<h4>Encargados (2–3 personas)</h4>
+<p>Autorizar retiros · registrar movimientos · retirar materiales · administrar inventario · ver historial completo</p>
+</div>
+<div class="card">
+<h4>Educadores (~25 personas)</h4>
+<p>Consultar disponibilidad · solicitar materiales · ver estado de solicitud</p>
+<p style="margin-top:5px;color:var(--muted);font-size:11px">Solo 5–6 con manejo digital fluido → sistema debe ser simple e intuitivo para los demás</p>
+</div>
+<div class="sec-lbl" style="margin-top:4px">Datos medibles</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="card" style="text-align:center;padding:8px"><div class="big" style="font-size:18px">25</div><div class="sm">educadores</div><div class="arr">→ 1 formulario simple</div></div>
+<div class="card" style="text-align:center;padding:8px"><div class="big" style="font-size:18px">4</div><div class="sm">sectores depósito</div><div class="arr">→ vista por sector</div></div>
+<div class="card" style="text-align:center;padding:8px"><div class="big" style="font-size:18px">2–3</div><div class="sm">encargados</div><div class="arr">→ perfil con permisos</div></div>
+<div class="card" style="text-align:center;padding:8px"><div class="big" style="font-size:18px">0</div><div class="sm">costo mensual Google</div><div class="arr">→ viable sin presupuesto</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S17: RF B -->
+<div class="slide" id="s17">
+<div class="slide-stripe stripe-b"><span class="stripe-tag">E03 — Requerimientos funcionales</span><div class="stripe-right"><span class="proj-b">Proyecto B</span><span class="stripe-num">17 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">Requerimientos funcionales</div>
+<div class="slide-sub">Cada RF describe qué hace el sistema · trazable a una respuesta de entrevista</div>
+<div class="cols c2" style="flex:1;min-height:0">
+<div class="scrollable" style="display:flex;flex-direction:column;gap:5px;padding-right:4px">
+<div class="rf"><div class="rf-c">RF01</div><div><div class="rf-t">Listado de materiales</div><div class="rf-d">Vista completa del inventario con nombre, cantidad, ubicación, categoría y características</div></div><span class="badge br">Alta</span></div>
+<div class="rf"><div class="rf-c">RF02</div><div><div class="rf-t">Stock disponible en tiempo real</div><div class="rf-d">Cantidad actual actualizada automáticamente tras cada retiro o devolución</div></div><span class="badge br">Alta</span></div>
+<div class="rf"><div class="rf-c">RF03</div><div><div class="rf-t">Ubicación física por sector</div><div class="rf-d">4 sectores del depósito · cada material con sector asignado · filtro por sector</div></div><span class="badge br">Alta</span></div>
+<div class="rf"><div class="rf-c">RF04</div><div><div class="rf-t">Registro de retiros</div><div class="rf-d">Quién retira · qué material · cuánto · cuándo · quién autoriza · fecha de devolución</div></div><span class="badge br">Alta</span></div>
+<div class="rf"><div class="rf-c">RF05</div><div><div class="rf-t">Historial de movimientos</div><div class="rf-d">Registro completo de todos los retiros y devoluciones · filtrable por material o usuario</div></div><span class="badge ba">Media</span></div>
+<div class="rf"><div class="rf-c">RF06</div><div><div class="rf-t">Devoluciones</div><div class="rf-d">Registro de materiales devueltos · actualización automática de stock al devolver</div></div><span class="badge br">Alta</span></div>
+</div>
+<div class="scrollable" style="display:flex;flex-direction:column;gap:5px;padding-right:4px">
+<div class="rf"><div class="rf-c">RF07</div><div><div class="rf-t">Control de acceso por rol</div><div class="rf-d">2 perfiles: encargado (acceso total) y educador (consulta + solicitud)</div></div><span class="badge br">Alta</span></div>
+<div class="rf"><div class="rf-c">RF08</div><div><div class="rf-t">Flujo de autorización</div><div class="rf-d">Solicitud de educador → aprobación por encargado → registro automático</div></div><span class="badge br">Alta</span></div>
+<div class="rf"><div class="rf-c">RF09</div><div><div class="rf-t">Búsqueda y consulta</div><div class="rf-d">Búsqueda por nombre, categoría o sector · disponible para todos los usuarios</div></div><span class="badge ba">Media</span></div>
+<div class="rf"><div class="rf-c">RF10</div><div><div class="rf-t">Categorías de materiales</div><div class="rf-d">Clasificación por tipo de material · filtro por categoría en la vista de inventario</div></div><span class="badge ba">Media</span></div>
+<div class="rf"><div class="rf-c">RF11</div><div><div class="rf-t">Acceso móvil</div><div class="rf-d">Interfaz responsive accesible desde celular y notebook · sin instalación</div></div><span class="badge br">Alta</span></div>
+<div class="rf"><div class="rf-c">RF12</div><div><div class="rf-t">Notificación al encargado</div><div class="rf-d">Alerta cuando llega una nueva solicitud de retiro pendiente de aprobación</div></div><span class="badge ba">Media</span></div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S18: RNF y alcance B -->
+<div class="slide" id="s18">
+<div class="slide-stripe stripe-b"><span class="stripe-tag">E03 — RNF y alcance</span><div class="stripe-right"><span class="proj-b">Proyecto B</span><span class="stripe-num">18 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">Requerimientos no funcionales y alcance</div>
+<div class="slide-sub">Clasificados por dominio · el alcance define qué hacemos y qué no</div>
+<div class="cols c2" style="flex:1;min-height:0">
+<div class="scrollable" style="display:flex;flex-direction:column;gap:5px;padding-right:4px">
+<div class="sec-lbl">RNF</div>
+<div class="rf"><div class="rf-c">RNF-01</div><div><div class="rf-t">Usabilidad para nivel básico</div><div class="rf-d">Flujo principal completable en ≤3 pasos · sin formación previa necesaria</div></div><span class="badge bw">usabilidad</span></div>
+<div class="rf"><div class="rf-c">RNF-02</div><div><div class="rf-t">Acceso móvil sin instalación</div><div class="rf-d">Funciona desde cualquier navegador · sin app nativa requerida</div></div><span class="badge bw">plataforma</span></div>
+<div class="rf"><div class="rf-c">RNF-03</div><div><div class="rf-t">Sin costo de infraestructura</div><div class="rf-d">Google Sheets + Apps Script sin costo mensual · Drive como almacenamiento</div></div><span class="badge bw">operación</span></div>
+<div class="rf"><div class="rf-c">RNF-04</div><div><div class="rf-t">Aislamiento por rol en servidor</div><div class="rf-d">Encargado no puede acceder a funciones de admin desde el front solamente</div></div><span class="badge bw">seguridad</span></div>
+<div class="rf"><div class="rf-c">RNF-05</div><div><div class="rf-t">Tiempo de respuesta</div><div class="rf-d">Consulta de stock disponible en ≤3 segundos con conexión normal</div></div><span class="badge bw">rendimiento</span></div>
+<div class="rf"><div class="rf-c">RNF-06</div><div><div class="rf-t">Escalabilidad de materiales</div><div class="rf-d">El sistema soporta crecimiento del catálogo sin rediseño</div></div><span class="badge bw">escalabilidad</span></div>
+<div class="rf"><div class="rf-c">RNF-07</div><div><div class="rf-t">Mantenibilidad sin técnicos</div><div class="rf-d">Los encargados pueden agregar materiales sin conocimiento técnico</div></div><span class="badge bw">mantenimiento</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:9px">
+<div class="sec-lbl">Alcance del proyecto</div>
+<div class="card card-g">
+<h4>El sistema HARÁ</h4>
+<ul style="gap:3px">
+<li>Gestión de inventario digital en tiempo real</li>
+<li>Registro de retiros y devoluciones</li>
+<li>Control de acceso por rol (encargado / educador)</li>
+<li>Historial completo de movimientos</li>
+<li>Búsqueda y consulta de stock</li>
+<li>Flujo de solicitud + autorización</li>
+<li>Acceso desde celular y notebook</li>
+</ul>
+</div>
+<div class="card" style="border-left:3px solid #ef4444">
+<h4 style="color:#ff9a8a">El sistema NO HARÁ (v1)</h4>
+<ul style="gap:3px">
+<li>Facturación ni control de gastos</li>
+<li>Gestión de prestamos externos</li>
+<li>Integración con sistema de seguridad (Proy A)</li>
+<li>App nativa para iOS o Android</li>
+<li>Gestión de proveedores</li>
+</ul>
+</div>
+<div class="missing">FALTA CONFIRMAR: nombres exactos de los 4 sectores</div>
+<div class="missing">FALTA CONFIRMAR: categorías de materiales a usar</div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S19: OKRs B -->
+<div class="slide" id="s19">
+<div class="slide-stripe stripe-b"><span class="stripe-tag">OKRs — Proyecto B</span><div class="stripe-right"><span class="proj-b">Proyecto B</span><span class="stripe-num">19 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">Objetivos y resultados clave (OKRs)</div>
+<div class="slide-sub">Sin número no es un KR · cada objetivo medible al final del proyecto</div>
+<div class="cols c2" style="flex:1;min-height:0">
+<div style="display:flex;flex-direction:column;gap:7px">
+<div class="okr" style="border-left:2px solid #3b82f6">
+<div class="okr-lbl" style="color:#3b82f6">Objetivo 1</div>
+<div class="okr-t">Eliminar la pérdida de materiales sin registro</div>
+<div class="kr"><div class="kr-dot" style="background:#3b82f6"></div><p>KR1: 100% de retiros registrados en el sistema a partir del lanzamiento</p></div>
+<div class="kr"><div class="kr-dot" style="background:#3b82f6"></div><p>KR2: 0 retiros sin autorización documentada en los primeros 60 días</p></div>
+</div>
+<div class="okr" style="border-left:2px solid #3b82f6">
+<div class="okr-lbl" style="color:#3b82f6">Objetivo 2</div>
+<div class="okr-t">Reducir el tiempo de inventario de días a minutos</div>
+<div class="kr"><div class="kr-dot" style="background:#3b82f6"></div><p>KR1: El inventario digital refleja el estado real en ≤30 min de auditoría (vs 10 hs actuales)</p></div>
+<div class="kr"><div class="kr-dot" style="background:#3b82f6"></div><p>KR2: Stock actualizado en tiempo real tras cada movimiento registrado</p></div>
+</div>
+<div class="okr" style="border-left:2px solid #3b82f6">
+<div class="okr-lbl" style="color:#3b82f6">Objetivo 3</div>
+<div class="okr-t">Hacer que los educadores puedan consultar disponibilidad sin preguntar</div>
+<div class="kr"><div class="kr-dot" style="background:#3b82f6"></div><p>KR1: 100% de los materiales con stock visible y actualizado en el sistema</p></div>
+<div class="kr"><div class="kr-dot" style="background:#3b82f6"></div><p>KR2: Consulta de disponibilidad completada en ≤1 minuto desde celular</p></div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:7px">
+<div class="okr" style="border-left:2px solid #3b82f6">
+<div class="okr-lbl" style="color:#3b82f6">Objetivo 4</div>
+<div class="okr-t">Organizar el inventario en 4 sectores con categorías</div>
+<div class="kr"><div class="kr-dot" style="background:#3b82f6"></div><p>KR1: 100% de los materiales categorizados y con sector asignado antes del lanzamiento</p></div>
+<div class="kr"><div class="kr-dot" style="background:#3b82f6"></div><p>KR2: Búsqueda por sector y categoría funcional en el sistema</p></div>
+</div>
+<div class="okr" style="border-left:2px solid #3b82f6">
+<div class="okr-lbl" style="color:#3b82f6">Objetivo 5 — usabilidad</div>
+<div class="okr-t">Que los educadores con nivel básico puedan usar el sistema</div>
+<div class="kr"><div class="kr-dot" style="background:#3b82f6"></div><p>KR1: Usuario nivel básico completa una solicitud en ≤3 minutos sin asistencia</p></div>
+<div class="kr"><div class="kr-dot" style="background:#3b82f6"></div><p>KR2: Satisfacción de uso ≥3.5/5 en prueba con 5 educadores representativos</p></div>
+</div>
+<div class="okr" style="border-left:2px solid #3b82f6">
+<div class="okr-lbl" style="color:#3b82f6">Objetivo 6 — viabilidad</div>
+<div class="okr-t">Sistema sustentable sin costo mensual de infraestructura</div>
+<div class="kr"><div class="kr-dot" style="background:#3b82f6"></div><p>KR1: Costo mensual de operación del sistema: $0 en infraestructura (Google tier gratuito)</p></div>
+<div class="kr"><div class="kr-dot" style="background:#3b82f6"></div><p>KR2: Mantenimiento diario por encargado ≤15 min</p></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S20: Equipo B -->
+<div class="slide" id="s20">
+<div class="slide-stripe stripe-b"><span class="stripe-tag">Gestión — Equipo Proyecto B</span><div class="stripe-right"><span class="proj-b">Proyecto B</span><span class="stripe-num">20 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">El equipo de trabajo</div>
+<div class="slide-sub">El mismo equipo · roles adaptados al contexto de software</div>
+<div class="cols c2" style="flex:1;gap:16px;align-items:stretch">
+<div class="card" style="border:1px solid rgba(37,99,235,.4);display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:12px">
+<div class="av av-pm" style="width:48px;height:48px;font-size:16px">GM</div>
+<div><p style="font-size:14px;font-weight:500;color:var(--white)">Gonzalo Mogni</p><p class="team-role">Project Manager · UX</p></div>
+</div>
+<div class="divider"></div>
+<ul style="gap:5px">
+<li>Gestión general del proyecto</li>
+<li>Diseño UX y flujos de usuario</li>
+<li>Coordinación con el ente</li>
+<li>Definición de casos de uso</li>
+<li>Testing con usuarios educadores</li>
+</ul>
+<div style="margin-top:auto;display:flex;gap:5px;flex-wrap:wrap"><span class="badge br">PM</span><span class="badge ba">UX</span><span class="badge bg">Testing</span></div>
+<div>
+<div class="sec-lbl" style="margin-bottom:5px">Horas estimadas</div>
+<table style="font-size:11px"><thead><tr><th>Rol</th><th>Estimado</th><th>Completado</th></tr></thead>
+<tbody>
+<tr><td>Coordinación PM</td><td>12 h</td><td>8 h</td></tr>
+<tr><td>Diseño UX / flujos</td><td>14 h</td><td>6 h</td></tr>
+<tr><td>Testing</td><td>8 h</td><td>0 h</td></tr>
+</tbody></table>
+</div>
+</div>
+<div class="card" style="border:1px solid rgba(37,99,235,.4);display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:12px">
+<div class="av av-doc" style="width:48px;height:48px;font-size:16px">LA</div>
+<div><p style="font-size:14px;font-weight:500;color:var(--white)">Leandro Amodeo</p><p class="team-role">Análisis · Documentación · Dev</p></div>
+</div>
+<div class="divider"></div>
+<ul style="gap:5px">
+<li>Documentación técnica del sistema</li>
+<li>Análisis funcional de requerimientos</li>
+<li>Desarrollo con Apps Script</li>
+<li>Configuración de Google Sheets</li>
+<li>Configuración de formularios y permisos</li>
+</ul>
+<div style="margin-top:auto;display:flex;gap:5px;flex-wrap:wrap"><span class="badge bb">Documentación</span><span class="badge ba">Análisis</span><span class="badge bg">Dev</span></div>
+<div>
+<div class="sec-lbl" style="margin-bottom:5px">Horas estimadas</div>
+<table style="font-size:11px"><thead><tr><th>Rol</th><th>Estimado</th><th>Completado</th></tr></thead>
+<tbody>
+<tr><td>Análisis / documentación</td><td>16 h</td><td>8 h</td></tr>
+<tr><td>Desarrollo Apps Script</td><td>18 h</td><td>0 h</td></tr>
+<tr><td>Configuración Sheets</td><td>8 h</td><td>2 h</td></tr>
+</tbody></table>
+</div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S21: Presupuesto B -->
+<div class="slide" id="s21">
+<div class="slide-stripe stripe-b"><span class="stripe-tag">Viabilidad económica</span><div class="stripe-right"><span class="proj-b">Proyecto B</span><span class="stripe-num">21 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">Presupuesto estimado y tech stack</div>
+<div class="slide-sub">Modelo de costo mínimo · infraestructura Google gratuita · costo principal: desarrollo inicial</div>
+<div class="cols c2" style="flex:1;min-height:0">
+<div style="display:flex;flex-direction:column;gap:9px">
+<div class="card card-bb" style="border-left-color:#3b82f6">
+<h4>Costos de instalación / desarrollo</h4>
+<div class="bud-row"><span class="bud-item">Desarrollo del sistema (Apps Script + Sheets)</span><span class="bud-range">$100.000</span></div>
+<div class="bud-row"><span class="bud-item">Configuración inicial y alta de materiales</span><span class="bud-range">$25.000</span></div>
+<div class="bud-sub"><span>Total instalación</span><span style="color:var(--white)">$125.000 ARS</span></div>
+</div>
+<div class="card card-g">
+<h4>Costos mensuales de operación</h4>
+<div class="bud-row"><span class="bud-item">Google Workspace (Sheets + Drive)</span><span class="bud-range">$0 (gratuito)</span></div>
+<div class="bud-row"><span class="bud-item">Mantenimiento mensual</span><span class="bud-range">$10.000</span></div>
+<div class="bud-sub"><span>Total mensual</span><span style="color:var(--white)">$10.000 ARS/mes</span></div>
+</div>
+<div class="total-box" style="background:rgba(37,99,235,.1);border-color:rgba(37,99,235,.3)">
+<span style="font-weight:500;font-size:13px">Total primer año</span>
+<span style="font-size:17px;font-weight:600;color:#93c5fd">$245.000 ARS</span>
+</div>
+<div class="card" style="background:rgba(37,99,235,.06);border-color:rgba(37,99,235,.2)">
+<h4 style="color:#93c5fd">Comparación vs Proyecto A</h4>
+<p>Proyecto A (hardware): <span style="color:#ff9a8a">$1.290.000 – $2.120.000</span></p>
+<p style="margin-top:3px">Proyecto B (software): <span style="color:#86efac">$125.000 instalación + $10.000/mes</span></p>
+<p style="margin-top:5px;font-size:11px;color:var(--muted)">El Proyecto B es viable con presupuesto mínimo gracias al uso de infraestructura Google gratuita</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:9px">
+<div class="sec-lbl">Tech stack seleccionado</div>
+<div class="card">
+<h4>Frontend</h4>
+<p><span class="badge bb">Formularios web Google</span> · interfaz responsive · sin instalación · funciona desde celular y notebook</p>
+</div>
+<div class="card">
+<h4>Backend / lógica</h4>
+<p><span class="badge ba">Google Apps Script</span> · automatización de actualizaciones · gestión de permisos · flujo de autorización</p>
+</div>
+<div class="card">
+<h4>Base de datos</h4>
+<p><span class="badge bg">Google Sheets</span> · inventario en tiempo real · historial de movimientos · acceso controlado por rol</p>
+</div>
+<div class="card">
+<h4>Ventajas del stack elegido</h4>
+<ul style="gap:3px">
+<li>Fácil de usar para nivel básico</li>
+<li>Sin costo de hosting</li>
+<li>Accesible desde cualquier dispositivo</li>
+<li>Mantenible por los propios encargados</li>
+<li>Escalable sin rediseño</li>
+<li>Herramientas ya conocidas en el grupo</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S22: Cronograma B -->
+<div class="slide" id="s22">
+<div class="slide-stripe stripe-b"><span class="stripe-tag">E01–E06 — Planificación temporal</span><div class="stripe-right"><span class="proj-b">Proyecto B</span><span class="stripe-num">22 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">Cronograma del proyecto 2026</div>
+<div class="slide-sub">Desde el relevamiento en abril hasta la Expo en noviembre · ~7 meses · mismo cronograma general</div>
+<div class="gantt-wrap" style="flex:1">
+<div class="gantt-head" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;padding-left:4px">
+<div></div>
+<div style="text-align:center">ABR</div><div style="text-align:center">MAY</div><div style="text-align:center">JUN</div><div style="text-align:center">JUL</div><div style="text-align:center">AGO</div><div style="text-align:center">SEP–OCT</div><div style="text-align:center">NOV</div>
+</div>
+<div class="gantt-row" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;background:rgba(255,255,255,.04);padding:5px 4px">
+<div><div class="gantt-label" style="font-weight:500">E01</div><div class="gantt-phase">Análisis y entrevistas</div></div>
+<div style="grid-column:2/4;padding:0 4px"><div class="g-bar" style="background:#1d9e75"></div></div>
+<div></div><div></div><div></div><div></div><div></div>
+</div>
+<div class="gantt-row" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;padding:3px 4px">
+<div><div class="gantt-label" style="font-size:10px;color:var(--muted)">Relevamiento · perfiles · síntomas</div></div>
+<div style="grid-column:2/4;padding:0 4px"><div class="g-bar" style="background:#0f6e56;width:85%"></div></div>
+<div></div><div></div><div></div><div></div><div></div>
+</div>
+<div class="gantt-row" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;background:rgba(255,255,255,.04);padding:5px 4px">
+<div><div class="gantt-label" style="font-weight:500">1ra Pres. + Requerimientos</div></div>
+<div></div>
+<div style="grid-column:3/5;padding:0 4px"><div class="g-bar" style="background:#1d9e75"></div></div>
+<div></div><div></div><div></div><div></div>
+</div>
+<div class="gantt-row" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;padding:3px 4px">
+<div><div class="gantt-label" style="font-size:10px;color:var(--muted)">RF, RNF, OKRs, alcance</div></div>
+<div></div>
+<div style="grid-column:3/5;padding:0 4px"><div class="g-bar" style="background:#0f6e56;width:80%"></div></div>
+<div></div><div></div><div></div><div></div>
+</div>
+<div class="gantt-row" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;background:rgba(255,255,255,.04);padding:5px 4px">
+<div><div class="gantt-label" style="font-weight:500">E03–E04</div><div class="gantt-phase">Diseño y prototipo</div></div>
+<div></div><div></div>
+<div style="grid-column:4/6;padding:0 4px"><div class="g-bar" style="background:#185fa5"></div></div>
+<div style="padding:0 4px"><div class="g-bar" style="background:#0c447c;opacity:.7"></div></div>
+<div></div><div></div>
+</div>
+<div class="gantt-row" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;padding:3px 4px">
+<div><div class="gantt-label" style="font-size:10px;color:var(--muted)">Formularios · Sheets · Apps Script</div></div>
+<div></div><div></div>
+<div style="grid-column:4/6;padding:0 4px"><div class="g-bar" style="background:#0c447c;width:75%"></div></div>
+<div></div><div></div><div></div>
+</div>
+<div class="gantt-row" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;background:rgba(255,255,255,.04);padding:5px 4px">
+<div><div class="gantt-label" style="font-weight:500">E05</div><div class="gantt-phase">Desarrollo + Validación</div></div>
+<div></div><div></div><div></div>
+<div style="padding:0 4px"><div class="g-bar" style="background:#ba7517"></div></div>
+<div style="padding:0 4px"><div class="g-bar" style="background:#ef9f27"></div></div>
+<div style="padding:0 4px"><div class="g-bar" style="background:#ba7517;opacity:.7"></div></div>
+<div></div>
+</div>
+<div class="gantt-row" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;padding:3px 4px">
+<div><div class="gantt-label" style="font-size:10px;color:var(--muted)">Testing · ajustes · validación</div></div>
+<div></div><div></div><div></div>
+<div style="padding:0 4px"><div class="g-bar" style="background:#854f0b;width:50%"></div></div>
+<div style="padding:0 4px"><div class="g-bar" style="background:#ef9f27;opacity:.5"></div></div>
+<div style="padding:0 4px"><div class="g-bar" style="background:#854f0b;width:65%"></div></div>
+<div></div>
+</div>
+<div class="gantt-row" style="grid-template-columns:180px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;background:rgba(255,255,255,.04);padding:5px 4px">
+<div><div class="gantt-label" style="font-weight:500">E06</div><div class="gantt-phase">Presentación final</div></div>
+<div></div><div></div><div></div><div></div><div></div><div></div>
+<div style="padding:0 4px"><div class="g-bar" style="background:#3b82f6;box-shadow:0 0 8px rgba(59,130,246,.4)"></div></div>
+</div>
+<div style="display:flex;gap:12px;padding:8px 4px;flex-shrink:0;flex-wrap:wrap">
+<span style="font-size:10px;display:flex;align-items:center;gap:5px"><span style="width:14px;height:8px;background:#1d9e75;border-radius:3px;display:inline-block"></span>Análisis</span>
+<span style="font-size:10px;display:flex;align-items:center;gap:5px"><span style="width:14px;height:8px;background:#185fa5;border-radius:3px;display:inline-block"></span>Diseño y desarrollo</span>
+<span style="font-size:10px;display:flex;align-items:center;gap:5px"><span style="width:14px;height:8px;background:#ef9f27;border-radius:3px;display:inline-block"></span>Validación</span>
+<span style="font-size:10px;display:flex;align-items:center;gap:5px"><span style="width:14px;height:8px;background:#3b82f6;border-radius:3px;display:inline-block"></span>⚡ EXPO Nov.</span>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S23: Próximos pasos B -->
+<div class="slide" id="s23">
+<div class="slide-stripe stripe-b"><span class="stripe-tag">Próximos pasos — Proyecto B</span><div class="stripe-right"><span class="proj-b">Proyecto B</span><span class="stripe-num">23 / 24</span></div></div>
+<div class="slide-body">
+<div class="slide-title">Próximos pasos y arquitectura por capas</div>
+<div class="slide-sub">Acciones concretas antes del próximo hito · estructura técnica final del sistema</div>
+<div class="cols c2" style="flex:1;min-height:0">
+<div style="display:flex;flex-direction:column;gap:7px">
+<div class="sec-lbl">Próximos pasos</div>
+<div class="next" style="border-left-color:#3b82f6"><div class="next-n" style="color:#3b82f6">01</div><div><div class="next-t">Entrevista complementaria con encargados</div><div class="next-d">¿Qué esperan del sistema? ¿Qué problema les resolvería? ¿Qué nivel de uso tendría?</div></div></div>
+<div class="next" style="border-left-color:#3b82f6"><div class="next-n" style="color:#3b82f6">02</div><div><div class="next-t">Relevar los 4 sectores del depósito</div><div class="next-d">Confirmar nombres, distribución física y tipos de materiales por sector</div></div></div>
+<div class="next" style="border-left-color:#3b82f6"><div class="next-n" style="color:#3b82f6">03</div><div><div class="next-t">Definir categorías de materiales</div><div class="next-d">Clasificación base antes de estructurar la planilla de Google Sheets</div></div></div>
+<div class="next" style="border-left-color:#3b82f6"><div class="next-n" style="color:#3b82f6">04</div><div><div class="next-t">Prototipo de formulario de retiro</div><div class="next-d">Versión básica en Google Forms · validar con 2–3 educadores representativos</div></div></div>
+<div class="next" style="border-left-color:#3b82f6"><div class="next-n" style="color:#3b82f6">05</div><div><div class="next-t">Estructura base de Google Sheets</div><div class="next-d">Hoja de inventario · hoja de movimientos · hoja de usuarios · permisos por rol</div></div></div>
+<div class="next" style="border-left-color:#3b82f6"><div class="next-n" style="color:#3b82f6">06</div><div><div class="next-t">Primera versión del Apps Script</div><div class="next-d">Lógica de retiro + devolución + actualización automática de stock</div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="sec-lbl">Arquitectura por capas</div>
+<div class="arch-layer" style="border-color:rgba(37,99,235,.25)">
+<div class="arch-layer-lbl" style="background:rgba(37,99,235,.15);color:#93c5fd">Frontend</div>
+<div class="arch-items">
+<div class="arch-chip">Formulario de retiro</div>
+<div class="arch-chip">Vista de stock</div>
+<div class="arch-chip">Panel encargado</div>
+<div class="arch-chip">Consulta de historial</div>
+</div>
+</div>
+<div class="arch-layer" style="border-color:rgba(245,166,35,.25)">
+<div class="arch-layer-lbl" style="background:rgba(245,166,35,.15);color:#fcd34d">Backend</div>
+<div class="arch-items">
+<div class="arch-chip">Google Apps Script</div>
+<div class="arch-chip">Flujo autorización</div>
+<div class="arch-chip">Update stock auto</div>
+<div class="arch-chip">Permisos por rol</div>
+<div class="arch-chip">Notificaciones</div>
+</div>
+</div>
+<div class="arch-layer" style="border-color:rgba(22,163,74,.25)">
+<div class="arch-layer-lbl" style="background:rgba(22,163,74,.15);color:#86efac">Base de datos</div>
+<div class="arch-items">
+<div class="arch-chip">Google Sheets</div>
+<div class="arch-chip">Hoja: inventario</div>
+<div class="arch-chip">Hoja: movimientos</div>
+<div class="arch-chip">Hoja: usuarios</div>
+</div>
+</div>
+<div class="arch-layer" style="border-color:rgba(255,255,255,.1)">
+<div class="arch-layer-lbl" style="background:rgba(255,255,255,.08);color:#c8d4e8">Acceso</div>
+<div class="arch-items">
+<div class="arch-chip">Google Drive</div>
+<div class="arch-chip">Link compartido</div>
+<div class="arch-chip">Celular + notebook</div>
+<div class="arch-chip">Sin instalación</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- S24: Cierre final -->
+<div class="slide" id="s24">
+<div class="slide-stripe" style="background:var(--navy2);border-bottom:2px solid #3b82f6"><span class="stripe-tag">Cierre — Evaluación de Proyectos 2026</span><div class="stripe-right"><span class="stripe-num">24 / 24</span></div></div>
+<div class="slide-body" style="justify-content:center">
+<div style="display:flex;gap:24px;align-items:flex-start;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;justify-content:center">
+<div class="close-big" style="font-size:26px">Dos proyectos, un solo ente.<br><span>Una propuesta completa.</span></div>
+<p style="font-size:13px;color:var(--muted);max-width:420px;line-height:1.65">El Grupo Scout San Leonardo Murialdo tenía dos problemas reales: falta de seguridad y falta de control de inventario. Las dos propuestas son técnicamente viables, presupuestadas y validadas por el ente.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div class="card card-r" style="padding:10px">
+<h4>Proyecto A — Hardware</h4>
+<ul style="gap:3px;font-size:11px">
+<li>4 cámaras IP Hikvision</li>
+<li>NVR + UPS en el depósito</li>
+<li>Central DSC + 5 sensores</li>
+<li>Doble barrera IR entrada</li>
+<li>$1.29M – $2.12M ARS</li>
+</ul>
+</div>
+<div class="card" style="border-left:3px solid #3b82f6;padding:10px">
+<h4 style="color:#93c5fd">Proyecto B — Software</h4>
+<ul style="gap:3px;font-size:11px">
+<li>Inventario digital en tiempo real</li>
+<li>Google Sheets + Apps Script</li>
+<li>Control de retiros y devoluciones</li>
+<li>2 perfiles: encargado / educador</li>
+<li>$125K instalación + $10K/mes</li>
+</ul>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:4px">
+<div class="card" style="text-align:center;padding:8px"><div class="big" style="font-size:18px">3</div><div class="sm">entrevistas realizadas</div></div>
+<div class="card" style="text-align:center;padding:8px"><div class="big" style="font-size:18px">19</div><div class="sm">requerimientos derivados</div></div>
+<div class="card" style="text-align:center;padding:8px"><div class="big" style="font-size:18px">11</div><div class="sm">OKRs definidos</div></div>
+<div class="card" style="text-align:center;padding:8px"><div class="big" style="font-size:18px">7m</div><div class="sm">duración del proyecto</div></div>
+</div>
+</div>
+<div style="width:200px;display:flex;flex-direction:column;gap:10px;justify-content:center">
+<div class="card" style="border:1px solid rgba(255,255,255,.2)">
+<h4>Equipo</h4>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:5px">
+<div class="team-row"><div class="av av-pm">GM</div><div><div class="team-name">Gonzalo Mogni</div><div class="team-role">PM · UX · Red</div></div></div>
+<div class="team-row"><div class="av av-doc">LA</div><div><div class="team-name">Leandro Amodeo</div><div class="team-role">Análisis · Doc · Dev</div></div></div>
+</div>
+</div>
+<div class="card">
+<h4>Instituto Leonardo Murialdo</h4>
+<p style="font-size:11px">7mo Informática · 2026<br><span style="color:var(--muted)">Prof. Pedaci, Lourdes</span><br><span style="color:var(--accent2);margin-top:4px;display:block">Ente: Grupo Scout San Leonardo Murialdo</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+ 
+<!-- NAV -->
+<div class="nav">
+<button class="nav-btn" onclick="go(-1)">← Anterior</button>
+<div class="nav-center">
+<div id="dots" style="display:flex;gap:4px;align-items:center"></div>
+<div class="nav-sep"></div>
+<span class="nav-info" id="navinfo">01 / 24</span>
+</div>
+<button class="nav-btn" onclick="go(1)">Siguiente →</button>
+</div>
+</div>
+ 
+<script>
+const slides=document.querySelectorAll('.slide');
+const total=slides.length;
+let cur=0;
+const dotsEl=document.getElementById('dots');
+const prog=document.getElementById('prog');
+const ni=document.getElementById('navinfo');
+for(let i=0;i<total;i++){
+  const d=document.createElement('div');
+  d.className='dot'+(i>=12?'proj-b-dot':'')+(i===0?' active':'');
+  if(i===11){const s=document.createElement('div');s.className='nav-sep';dotsEl.appendChild(s);}
+  d.onclick=(()=>{const idx=i;return()=>goTo(idx)})();
+  d.title='Slide '+(i+1);
+  dotsEl.appendChild(d);
+}
+function goTo(n){
+  slides[cur].classList.remove('active');
+  dotsEl.querySelectorAll('.dot')[cur<12?cur:cur-1>11?cur:cur].classList.remove('active');
+  const allDots=[...dotsEl.querySelectorAll('.dot')];
+  allDots.forEach(d=>d.classList.remove('active'));
+  cur=Math.max(0,Math.min(total-1,n));
+  slides[cur].classList.add('active');
+  allDots[cur]&&allDots[cur].classList.add('active');
+  prog.style.width=((cur+1)/total*100)+'%';
+  ni.textContent=(String(cur+1).padStart(2,'0'))+' / '+total;
+}
+function go(d){goTo(cur+d);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')go(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')go(-1);
+  if(e.key==='Escape')goTo(0);
+});
+</script>
+</body>
+</html>
+ 
